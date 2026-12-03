@@ -82,6 +82,9 @@
                 :href="route('dashboard')"
                 :active="request()->routeIs('dashboard')"
             >
+
+            <x-layout.master-data-navigation />
+            
                 <svg
                     viewBox="0 0 24 24"
                     class="size-5 shrink-0"
@@ -100,6 +103,7 @@
 
                 <span>Dashboard</span>
             </x-layout.sidebar-link>
+        <x-layout.catalog-navigation />
 
             <x-layout.sidebar-link
                 :href="route('notifications.index')"

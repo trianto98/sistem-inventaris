@@ -1,0 +1,5 @@
+# Stock and catalog (7.6–7.10)
+
+Active administrators create stock per unique item/warehouse, edit minimum stock, and record stock in/out or adjustment. Adjustment quantity is the desired final TOTAL including allocated units. All quantity mutations preserve allocated balance and write movement and activity log in one transaction. Opening is recorded even for zero stock. Stock deletion is not supported. Inactive parents block opening and movement; minimum metadata can still be edited. Parent locks use item, category, warehouse, then stock, following the existing item service order. Future loan services must coordinate locking and revalidate status. Parallel requests and audit rollback require further tests.
+
+Catalog is read-only for active accounts, excludes inactive items/categories and inactive warehouses, includes zero-availability items, and serves validated private image paths. No loan submission yet. No migrations or new dependencies. Low-stock notifications and dashboard links are deferred to 7.11. Run StockCatalogTest and full regression suite. Browser verification pending.

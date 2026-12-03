@@ -27,3 +27,6 @@ require __DIR__.'/admin.php';
 require __DIR__.'/notifications.php';
 require __DIR__.'/profile.php';
 require __DIR__.'/dev.php';
+require __DIR__.'/master-data.php';
+
+require __DIR__.'/catalog.php';

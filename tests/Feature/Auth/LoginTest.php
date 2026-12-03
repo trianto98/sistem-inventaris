@@ -195,47 +195,52 @@ class LoginTest extends DatabaseTestCase
 
     public function test_login_is_rate_limited(): void
     {
-        $user = $this->createLoginUser();
+        $this->freezeTime();
 
-        for ($attempt = 0; $attempt < 5; $attempt++) {
+        try {
+            $user = $this->createLoginUser();
+
+            for ($attempt = 0; $attempt < 5; $attempt++) {
+                $this->from(route('login'))
+                    ->post(route('login.store'), [
+                        'email' => $user->email,
+                        'password' => 'WrongPassword',
+                    ])
+                    ->assertSessionHasErrors([
+                        'email' => 'Email atau password tidak sesuai.',
+                    ]);
+            }
+
             $this->from(route('login'))
                 ->post(route('login.store'), [
                     'email' => $user->email,
-                    'password' => 'WrongPassword',
+                    'password' => self::PASSWORD,
                 ])
-                ->assertSessionHasErrors([
-                    'email' => 'Email atau password tidak sesuai.',
-                ]);
-        }
+                ->assertRedirect(route('login'))
+                ->assertSessionHasErrors('email');
 
-        $this->from(route('login'))
-            ->post(route('login.store'), [
+            $message = session('errors')->first('email');
+
+            $this->assertStringContainsString(
+                'Terlalu banyak percobaan login.',
+                $message
+            );
+
+            $this->assertGuest();
+
+            $this->assertDatabaseCount('activity_logs', 5);
+
+            $this->travel(65)->seconds();
+
+            $this->post(route('login.store'), [
                 'email' => $user->email,
                 'password' => self::PASSWORD,
-            ])
-            ->assertRedirect(route('login'))
-            ->assertSessionHasErrors('email');
+            ])->assertRedirect(route('dashboard'));
 
-        $message = session('errors')->first('email');
+            $this->assertAuthenticatedAs($user);
 
-        $this->assertStringContainsString(
-            'Terlalu banyak percobaan login.',
-            $message
-        );
-
-        $this->assertGuest();
-
-        $this->assertDatabaseCount('activity_logs', 5);
-
-        $this->travel(61)->seconds();
-
-        $this->post(route('login.store'), [
-            'email' => $user->email,
-            'password' => self::PASSWORD,
-        ])->assertRedirect(route('dashboard'));
-
-        $this->assertAuthenticatedAs($user);
-
-        $this->travelBack();
+        } finally {
+            $this->travelBack();
+        }
     }
 }

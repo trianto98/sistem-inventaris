@@ -4,6 +4,7 @@ namespace Tests\Feature\Profile;
 
 use App\Models\ActivityLog;
 use App\Models\User;
+use App\Services\ProfileService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -155,8 +156,7 @@ class PasswordUpdateTest extends DatabaseTestCase
             ->patch(
                 route('profile.password.update'),
                 $this->passwordPayload([
-                    'password_confirmation' =>
-                        'DifferentPassword',
+                    'password_confirmation' => 'DifferentPassword',
                 ])
             )
             ->assertSessionHasErrors(
@@ -421,7 +421,7 @@ class PasswordUpdateTest extends DatabaseTestCase
             ]);
         }
 
-        app(\App\Services\ProfileService::class)
+        app(ProfileService::class)
             ->updatePassword(
                 user: $user,
                 data: $this->passwordPayload(),

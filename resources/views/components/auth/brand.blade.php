@@ -1,32 +1,30 @@
+
+@props([
+    'showText' => true,
+])
+
 <div {{ $attributes->class(['flex items-center gap-3']) }}>
-    <div class="flex size-11 shrink-0 items-center justify-center
-                rounded-xl bg-brand-blue text-white">
+    <div class="flex size-14 shrink-0 items-center
+                justify-center rounded-xl bg-white p-2">
 
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="size-6"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+        <img
+            src="{{ asset('images/branding/Logo-RemoveBG.png') }}"
+            alt="Logo {{ config('app.name') }}"
+            class="h-full w-full object-contain"
+            width="56"
+            height="56"
         >
-            <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
-            <path d="m3 8 9 5 9-5v8l-9 5-9-5V8Z"/>
-            <path d="M12 13v8"/>
-            <path d="m7.5 5.5 9 5"/>
-        </svg>
     </div>
 
-    <div>
-        <p class="text-lg font-bold tracking-tight">
-            Inventaris
-        </p>
+    @if ($showText)
+        <div>
+            <p class="text-lg font-bold tracking-tight">
+                {{ config('app.name') }}
+            </p>
 
-        <p class="text-xs opacity-70">
-            Management System
-        </p>
-    </div>
+            <p class="text-xs opacity-70">
+                Management System
+            </p>
+        </div>
+    @endif
 </div>

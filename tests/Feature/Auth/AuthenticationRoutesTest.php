@@ -24,7 +24,8 @@ class AuthenticationRoutesTest extends DatabaseTestCase
     {
         $this->get(route('register'))
             ->assertOk()
-            ->assertSee('Halaman Registrasi');
+            ->assertViewIs('auth.register')
+            ->assertSee('Buat akun baru');
     }
 
     public function test_guest_cannot_access_dashboard(): void

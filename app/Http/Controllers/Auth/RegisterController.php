@@ -9,17 +9,17 @@ use App\Models\User;
 use App\Notifications\SystemNotification;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class RegisterController extends Controller
 {
-    public function create(): Response
+    public function create(): View
     {
-        return response('Halaman Registrasi');
+        return view('auth.register');
     }
 
     public function store(

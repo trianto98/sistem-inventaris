@@ -10,6 +10,11 @@
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <link
+        rel="icon"
+        type="image/png"
+        href="{{ asset('images/branding/Logo-RemoveBG.png') }}"
+    >
     <title>
         @yield('title', 'Authentication') | {{ config('app.name') }}
     </title>

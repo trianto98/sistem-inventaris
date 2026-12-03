@@ -29,6 +29,31 @@ class DashboardService
         ];
     }
 
+    public function forAdmin(User $user): array
+    {
+        abort_unless(
+            $user->isActive() && $user->isAdmin(),
+            403
+        );
+
+        $statistics = $this->getStatistics();
+
+        return [
+            'statistics' => [
+                'active_items' => $statistics['active_items'],
+                'available_quantity' => $statistics['available_quantity'],
+                'active_warehouses' => $statistics['active_warehouses'],
+                'active_loans' => $statistics['active_loans'],
+            ],
+
+            'warehouseStocks' => $this->getWarehouseStocks(),
+
+            'attention' => $this->getAttention(),
+
+            'stockAlerts' => $this->getStockAlerts(),
+        ];
+    }
+
     protected function activeStockQuery(): Builder
     {
         return Stock::query()
@@ -191,6 +216,39 @@ class DashboardService
             ->orderByDesc('occurred_at')
             ->orderByDesc('id')
             ->limit(8)
+            ->get();
+    }
+
+    protected function getStockAlerts()
+    {
+        return $this->activeStockQuery()
+            ->select([
+                'id',
+                'item_id',
+                'warehouse_id',
+                'quantity_total',
+                'quantity_available',
+                'minimum_stock',
+            ])
+            ->with([
+                'item:id,code,name,unit',
+                'warehouse:id,code,name',
+            ])
+            ->where(function (Builder $query) {
+                $query->where('quantity_available', 0)
+                    ->orWhereColumn(
+                        'quantity_available',
+                        '<=',
+                        'minimum_stock'
+                    );
+            })
+            ->orderByRaw(
+                'CASE WHEN quantity_available = 0
+                    THEN 0 ELSE 1 END'
+            )
+            ->orderBy('quantity_available')
+            ->orderBy('id')
+            ->limit(10)
             ->get();
     }
 }

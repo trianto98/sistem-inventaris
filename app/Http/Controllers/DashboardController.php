@@ -14,12 +14,13 @@ class DashboardController extends Controller
     ): View {
         $user = $request->user();
 
-        $dashboard = null;
+        $dashboard = match (true) {
+            $user->isSuperadmin() => $dashboardService->forSuperadmin($user),
 
-        if ($user->isSuperadmin()) {
-            $dashboard = $dashboardService
-                ->forSuperadmin($user);
-        }
+            $user->isAdmin() => $dashboardService->forAdmin($user),
+
+            default => null,
+        };
 
         return view('dashboard.index', [
             'user' => $user,

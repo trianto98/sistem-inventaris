@@ -26,9 +26,11 @@
 
         <h1 class="text-2xl font-bold tracking-tight
                 text-app-text sm:text-3xl">
-            {{ $user->isSuperadmin()
-                ? 'Dashboard Superadmin'
-                : 'Dashboard' }}
+            {{ match (true) {
+                $user->isSuperadmin() => 'Dashboard Superadmin',
+                $user->isAdmin() => 'Dashboard Admin',
+                default => 'Dashboard',
+            } }}
         </h1>
 
         <p class="text-sm text-app-muted">
@@ -128,6 +130,10 @@
     @if ($user->isSuperadmin() && $dashboard !== null)
 
         @include('dashboard.superadmin')
+
+    @elseif ($user->isAdmin() && $dashboard !== null)
+
+        @include('dashboard.admin')
 
     @else
 

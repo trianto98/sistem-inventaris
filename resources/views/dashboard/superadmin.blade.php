@@ -5,11 +5,6 @@
     $attention = $dashboard['attention'];
     $recentActivities = $dashboard['recentActivities'];
 
-    $maxWarehouseQuantity = max(
-        1,
-        (int) $warehouseStocks->max('available_quantity')
-    );
-
     $totalUsers = array_sum($userStatuses);
 
     $statusDefinitions = [
@@ -192,74 +187,10 @@
     <div class="grid min-w-0 gap-6 xl:grid-cols-2">
 
         {{-- Warehouse stocks --}}
-        <x-ui.card
+        <x-ui.warehouse-stock-chart
             id="warehouse-stock-chart"
-            title="Kuantitas tersedia per gudang"
-            description="Stok dari barang, kategori, dan gudang aktif."
-        >
-
-            @forelse ($warehouseStocks as $warehouse)
-
-                @php
-                    $quantity = (int) $warehouse->available_quantity;
-
-                    $percentage = min(
-                        100,
-                        max(
-                            0,
-                            $quantity / $maxWarehouseQuantity * 100
-                        )
-                    );
-                @endphp
-
-                <div class="mb-5 last:mb-0">
-
-                    <div class="mb-2 flex items-center
-                                justify-between gap-3 text-sm">
-
-                        <span class="min-w-0 wrap-break-word
-                                     text-app-muted">
-                            {{ $warehouse->name }}
-                        </span>
-
-                        <span class="shrink-0 font-semibold
-                                     text-app-text tabular-nums">
-                            {{ number_format($quantity, 0, ',', '.') }}
-                        </span>
-
-                    </div>
-
-                    <div class="h-2.5 overflow-hidden
-                                rounded-full bg-slate-100"
-                         aria-hidden="true">
-
-                        <div
-                            class="h-full rounded-full bg-brand-blue"
-                            style="width: {{ $percentage }}%"
-                        ></div>
-
-                    </div>
-
-                </div>
-
-            @empty
-
-                <x-ui.empty-state
-                    title="Belum ada gudang aktif"
-                    description="Ringkasan stok akan tampil ketika gudang tersedia."
-                />
-
-            @endforelse
-
-            <p class="mt-5 border-t border-app-border
-                      pt-4 text-xs leading-relaxed text-app-muted">
-                Kuantitas merupakan agregat angka dari
-                berbagai satuan barang. Panjang bar
-                dibandingkan dengan gudang yang memiliki
-                kuantitas tertinggi.
-            </p>
-
-        </x-ui.card>
+            :warehouses="$warehouseStocks"
+        />
 
         {{-- User status --}}
         <x-ui.card

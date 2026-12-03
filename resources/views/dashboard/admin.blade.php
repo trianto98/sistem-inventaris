@@ -5,11 +5,6 @@
     $attention = $dashboard['attention'];
     $stockAlerts = $dashboard['stockAlerts'];
 
-    $maxWarehouseQuantity = max(
-        1,
-        (int) $warehouseStocks->max('available_quantity')
-    );
-
     $statCards = [
         [
             'key' => 'active_items',
@@ -157,73 +152,11 @@
     {{-- Warehouse and stock condition --}}
     <div class="grid min-w-0 gap-6 xl:grid-cols-2">
 
-        <x-ui.card
+        <x-ui.warehouse-stock-chart
             id="admin-warehouse-chart"
-            title="Kuantitas tersedia per gudang"
+            :warehouses="$warehouseStocks"
             description="Ringkasan stok operasional berdasarkan lokasi."
-        >
-
-            @forelse ($warehouseStocks as $warehouse)
-
-                @php
-                    $quantity = (int) $warehouse->available_quantity;
-
-                    $percentage = min(
-                        100,
-                        max(
-                            0,
-                            $quantity / $maxWarehouseQuantity * 100
-                        )
-                    );
-                @endphp
-
-                <div class="mb-5 last:mb-0">
-
-                    <div class="mb-2 flex items-center
-                                justify-between gap-3 text-sm">
-
-                        <span class="min-w-0 wrap-break-word
-                                     text-app-muted">
-                            {{ $warehouse->name }}
-                        </span>
-
-                        <span class="shrink-0 font-semibold
-                                     tabular-nums text-app-text">
-                            {{ number_format($quantity, 0, ',', '.') }}
-                        </span>
-
-                    </div>
-
-                    <div
-                        class="h-2.5 overflow-hidden
-                               rounded-full bg-slate-100"
-                        aria-hidden="true"
-                    >
-                        <div
-                            class="h-full rounded-full bg-brand-blue"
-                            style="width: {{ $percentage }}%"
-                        ></div>
-                    </div>
-
-                </div>
-
-            @empty
-
-                <x-ui.empty-state
-                    title="Belum ada gudang aktif"
-                    description="Ringkasan stok akan tampil ketika gudang tersedia."
-                />
-
-            @endforelse
-
-            <p class="mt-5 border-t border-app-border
-                      pt-4 text-xs leading-relaxed text-app-muted">
-                Agregat kuantitas berbagai satuan barang.
-                Panjang bar dibandingkan dengan gudang
-                yang memiliki kuantitas tertinggi.
-            </p>
-
-        </x-ui.card>
+        />
 
         <x-ui.card
             id="admin-stock-condition"
@@ -468,25 +401,10 @@
 
                                 <td class="px-4 py-4">
 
-                                    @if ($stock->isOutOfStock())
-
-                                        <span class="inline-flex whitespace-nowrap
-                                                     rounded-full bg-red-100
-                                                     px-3 py-1 text-xs font-medium
-                                                     text-red-800">
-                                            Stok habis
-                                        </span>
-
-                                    @else
-
-                                        <span class="inline-flex whitespace-nowrap
-                                                     rounded-full bg-amber-100
-                                                     px-3 py-1 text-xs font-medium
-                                                     text-amber-800">
-                                            Stok rendah
-                                        </span>
-
-                                    @endif
+                                    <x-ui.stock-status
+                                        :quantity="$stock->quantity_available"
+                                        :minimum="$stock->minimum_stock"
+                                    />
 
                                 </td>
 

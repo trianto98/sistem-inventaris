@@ -50,14 +50,6 @@
         ],
     ];
 
-    $loanStatusClasses = [
-        'pending' => 'bg-amber-100 text-amber-800',
-        'approved' => 'bg-green-100 text-green-800',
-        'partially_returned' => 'bg-blue-100 text-blue-800',
-        'returned' => 'bg-teal-100 text-teal-800',
-        'rejected' => 'bg-red-100 text-red-800',
-        'cancelled' => 'bg-slate-100 text-slate-700',
-    ];
 @endphp
 
 <div id="user-dashboard" class="mt-8 space-y-8">
@@ -210,13 +202,8 @@
 
                     </div>
 
-                    <span class="inline-flex rounded-full
-                                 px-3 py-1 text-xs font-medium
-                                 {{ $loanStatusClasses[$loan->status->value]
-                                     ?? 'bg-slate-100 text-slate-700' }}">
-                        {{ $loan->status->label() }}
-                    </span>
-
+                    <x-ui.loan-status :status="$loan->status" />
+                        
                 </div>
 
                 <dl class="mt-4 grid gap-3 sm:grid-cols-2">
@@ -430,13 +417,10 @@
 
                                 <td class="px-4 py-4">
 
-                                    <span class="inline-flex whitespace-nowrap
-                                                 rounded-full px-3 py-1
-                                                 text-xs font-medium
-                                                 {{ $loanStatusClasses[$loan->status->value]
-                                                     ?? 'bg-slate-100 text-slate-700' }}">
-                                        {{ $loan->status->label() }}
-                                    </span>
+                                    <x-ui.loan-status
+                                        :status="$loan->status"
+                                        class="whitespace-nowrap"
+                                    />
 
                                 </td>
 

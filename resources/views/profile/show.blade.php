@@ -108,10 +108,10 @@
         {{-- Page heading --}}
         <div class="space-y-2">
 
-            <h1 class="text-2xl font-bold tracking-tight
-                       text-app-text sm:text-3xl">
-                Profil saya
-            </h1>
+            <x-ui.page-heading
+                title="Profil saya"
+                description="Kelola informasi pribadi dan keamanan akun."
+            />
 
             <p class="text-sm text-app-muted">
                 Kelola informasi pribadi dan keamanan akun.

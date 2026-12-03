@@ -364,3 +364,21 @@ Vanilla JavaScript password toggle module.
 
 The password requirement text is loaded
 from the password policy configuration.
+
+## 19. Reusable UI Component Library
+
+Implemented during Stage 6.10.
+
+Reusable Blade components provide consistent
+buttons, badges, alerts, form controls, tables,
+page headings, charts, and confirmation dialogs.
+
+The existing dashboard and profile pages reuse
+selected components from the shared library.
+
+The development-only UI preview is available
+at /dev/ui-preview for active Superadmin accounts.
+
+Detailed component documentation is available
+in docs/ui-components.md.
+

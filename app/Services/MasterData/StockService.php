@@ -79,6 +79,7 @@ class StockService
             if ($stock->isDirty()) {
                 $stock->save();
                 $this->log($actor, $stock, 'stock_minimum_updated', $old, $ip, $agent);
+                app(LowStockAlert::class)->check($stock, $stock->quantity_available, (int) $old['minimum_stock']);
             }
         }, 3);
     }
@@ -105,6 +106,7 @@ class StockService
             $stock->quantity_available = $available + $delta;
             $stock->save();
             $this->movement($actor, $stock, $type, $total, $available, $notes);
+            app(LowStockAlert::class)->check($stock, $available, $stock->minimum_stock);
             $this->log($actor, $stock, 'stock_'.$type, $old, $ip, $agent);
 
             return $stock;

@@ -25,8 +25,10 @@
     <div class="mb-8 space-y-2">
 
         <h1 class="text-2xl font-bold tracking-tight
-                   text-app-text sm:text-3xl">
-            Dashboard
+                text-app-text sm:text-3xl">
+            {{ $user->isSuperadmin()
+                ? 'Dashboard Superadmin'
+                : 'Dashboard' }}
         </h1>
 
         <p class="text-sm text-app-muted">
@@ -122,39 +124,46 @@
 
     </section>
 
-    {{-- Temporary development information --}}
-    <div class="mt-6 flex items-start gap-3
-                rounded-xl border border-blue-200
-                bg-blue-50 p-4 text-sm text-blue-800">
 
-        <svg
-            viewBox="0 0 24 24"
-            class="size-5 shrink-0"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            aria-hidden="true"
-        >
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 11v5"/>
-            <path d="M12 7h.01"/>
-        </svg>
+    @if ($user->isSuperadmin() && $dashboard !== null)
 
-        <div>
+        @include('dashboard.superadmin')
 
-            <p class="font-semibold">
-                Informasi pengembangan
-            </p>
+    @else
 
-            <p class="mt-1 leading-relaxed">
-                Statistik inventaris dan fitur dashboard
-                akan tersedia pada tahap pengembangan
-                berikutnya.
-            </p>
+        <div class="mt-6 flex items-start gap-3
+                    rounded-xl border border-blue-200
+                    bg-blue-50 p-4 text-sm text-blue-800">
+
+            <svg
+                viewBox="0 0 24 24"
+                class="size-5 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                aria-hidden="true"
+            >
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 11v5"/>
+                <path d="M12 7h.01"/>
+            </svg>
+
+            <div>
+                <p class="font-semibold">
+                    Informasi pengembangan
+                </p>
+
+                <p class="mt-1 leading-relaxed">
+                    Statistik inventaris dan fitur dashboard
+                    akan tersedia pada tahap pengembangan
+                    berikutnya.
+                </p>
+            </div>
 
         </div>
 
-    </div>
+    @endif
+
 
 @endsection

@@ -41,6 +41,7 @@
 
     {{-- Keyboard accessibility --}}
     <a
+        id="app-skip-link"
         href="#main-content"
         class="sr-only focus:not-sr-only
                focus:fixed focus:left-4 focus:top-4
@@ -57,11 +58,22 @@
         class="flex min-h-dvh flex-col lg:flex-row"
     >
 
+        {{-- Mobile sidebar backdrop --}}
+        <div
+            id="sidebar-backdrop"
+            data-sidebar-backdrop
+            aria-hidden="true"
+            class="hidden"
+        ></div>
+
         {{-- Sidebar --}}
         <x-layout.sidebar />
 
         {{-- Main application area --}}
-        <div class="flex min-w-0 flex-1 flex-col">
+        <div
+            id="app-main"
+            class="flex min-w-0 flex-1 flex-col"
+        >
 
             {{-- Navbar --}}
             <x-layout.navbar

@@ -55,3 +55,73 @@
         cursor: not-allowed;
     }
 }
+
+
+/* =========================================
+   Responsive application sidebar
+   ========================================= */
+
+body.sidebar-scroll-locked {
+    overflow: hidden;
+}
+
+@media (width < 64rem) {
+    #app-shell[data-sidebar-ready="true"] #app-sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        z-index: 50;
+
+        width: min(var(--spacing-sidebar, 17rem), 90vw);
+        height: 100dvh;
+
+        transform: translateX(-100%);
+        visibility: hidden;
+
+        transition:
+            transform 250ms ease-in-out,
+            visibility 250ms;
+    }
+
+    #app-shell[data-sidebar-ready="true"][data-sidebar-open="true"]
+    #app-sidebar {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    #app-shell[data-sidebar-ready="true"] #sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+
+        background-color: rgb(15 23 42 / 55%);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity 250ms ease-in-out,
+            visibility 250ms;
+    }
+
+    #app-shell[data-sidebar-ready="true"][data-sidebar-open="true"]
+    #sidebar-backdrop {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    #app-shell[data-sidebar-ready="true"] #sidebar-toggle,
+    #app-shell[data-sidebar-ready="true"] #sidebar-close {
+        display: inline-flex;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #app-shell #app-sidebar,
+    #app-shell #sidebar-backdrop {
+        transition: none;
+    }
+}

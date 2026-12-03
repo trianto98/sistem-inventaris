@@ -7,16 +7,22 @@
 
 <aside
     id="app-sidebar"
+    aria-label="Sidebar aplikasi"
+    tabindex="-1"
     class="flex w-full shrink-0 flex-col
            bg-sidebar text-sidebar-text
            lg:sticky lg:top-0 lg:h-dvh lg:w-sidebar"
 >
+
     {{-- Branding --}}
-    <div class="border-b border-white/10 px-5 py-5">
+    <div class="flex shrink-0 items-center
+                justify-between gap-3
+                border-b border-white/10
+                px-5 py-5">
 
         <a
             href="{{ route('dashboard') }}"
-            class="block rounded-lg
+            class="block min-w-0 rounded-lg
                    focus-visible:outline-2
                    focus-visible:outline-offset-4
                    focus-visible:outline-white"
@@ -24,11 +30,43 @@
             <x-auth.brand class="text-white" />
         </a>
 
+        {{-- Mobile close button --}}
+        <button
+            type="button"
+            id="sidebar-close"
+            data-sidebar-close
+            aria-label="Tutup sidebar"
+            class="hidden size-9 shrink-0
+                   items-center justify-center
+                   rounded-lg text-sidebar-text
+                   transition-colors
+                   hover:bg-sidebar-hover
+                   hover:text-white
+                   focus-visible:outline-2
+                   focus-visible:outline-offset-2
+                   focus-visible:outline-white"
+        >
+            <svg
+                viewBox="0 0 24 24"
+                class="size-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+            >
+                <path d="m6 6 12 12"/>
+                <path d="M18 6 6 18"/>
+            </svg>
+        </button>
+
     </div>
 
     {{-- Navigation --}}
     <nav
-        class="flex-1 space-y-6 px-4 py-5 lg:overflow-y-auto"
+        class="min-h-0 flex-1 space-y-6
+               overflow-y-auto overscroll-contain
+               px-4 py-5"
         aria-label="Navigasi utama"
     >
 
@@ -104,7 +142,7 @@
     </nav>
 
     {{-- Sidebar bottom --}}
-    <div class="border-t border-white/10 p-4">
+    <div class="shrink-0 border-t border-white/10 p-4">
 
         <form method="POST" action="{{ route('logout') }}">
             @csrf
@@ -112,10 +150,12 @@
             <button
                 type="submit"
                 class="flex w-full items-center gap-3
-                       rounded-lg px-3 py-2.5 text-sm
-                       font-medium text-sidebar-text
+                       rounded-lg px-3 py-2.5
+                       text-sm font-medium
+                       text-sidebar-text
                        transition-colors
-                       hover:bg-sidebar-hover hover:text-white
+                       hover:bg-sidebar-hover
+                       hover:text-white
                        focus-visible:outline-2
                        focus-visible:outline-offset-2
                        focus-visible:outline-white"

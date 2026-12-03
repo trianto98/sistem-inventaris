@@ -168,3 +168,74 @@ The mobile drawer will be implemented in Stage 6.3.
 
 The admin account approval page retains its existing
 layout until integration in Stage 6.11.
+
+
+## 15. Responsive Sidebar
+
+Implemented during Stage 6.3.
+
+The application uses a responsive sidebar with
+a mobile-first approach.
+
+### Desktop
+
+- Breakpoint: 1024px and above.
+- Sidebar width: 272px.
+- Sticky sidebar positioning.
+- Independently scrollable navigation.
+- Mobile toggle and close buttons are hidden.
+
+### Mobile and Tablet
+
+- Sidebar is hidden by default when JavaScript is active.
+- Fixed off-canvas drawer.
+- Hamburger menu opens the drawer.
+- Close button, backdrop, and Escape close the drawer.
+- Background scrolling is disabled while open.
+- Viewport changes synchronize sidebar state.
+
+### Animation
+
+- Duration: 250 milliseconds.
+- Transform-based slide animation.
+- Opacity-based backdrop animation.
+- Reduced-motion preference is respected.
+
+### Accessibility
+
+- Accessible names for sidebar controls.
+- aria-controls and aria-expanded attributes.
+- Modal dialog semantics while the drawer is open.
+- Keyboard focus management.
+- Tab and Shift+Tab focus trapping.
+- Background content is inert while the drawer is open.
+- Focus restoration when the drawer closes.
+
+### Progressive Enhancement
+
+If JavaScript is unavailable, the sidebar remains
+visible in the basic stacked mobile layout.
+
+### JavaScript
+
+Module:
+
+resources/js/modules/sidebar.js
+
+The module does not require additional dependencies.
+
+### Security
+
+Role-based navigation remains unchanged.
+
+Backend authentication and authorization middleware
+remain mandatory.
+
+### Testing
+
+Laravel feature tests verify rendered markup,
+navigation visibility, accessibility attributes,
+and authentication restrictions.
+
+Interactive behavior requires browser testing.
+

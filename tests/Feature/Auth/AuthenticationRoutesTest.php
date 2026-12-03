@@ -1,0 +1,141 @@
+<?php
+
+namespace Tests\Feature\Auth;
+
+use Tests\Feature\Database\DatabaseTestCase;
+
+class AuthenticationRoutesTest extends DatabaseTestCase
+{
+    public function test_home_redirects_guest_to_login(): void
+    {
+        $this->get('/')
+            ->assertRedirect(route('login'));
+    }
+
+    public function test_guest_can_access_login_page(): void
+    {
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('Halaman Login');
+    }
+
+    public function test_guest_can_access_register_page(): void
+    {
+        $this->get(route('register'))
+            ->assertOk()
+            ->assertSee('Halaman Registrasi');
+    }
+
+    public function test_guest_cannot_access_dashboard(): void
+    {
+        $this->get(route('dashboard'))
+            ->assertRedirect(route('login'));
+    }
+
+    public function test_guest_cannot_access_account_status(): void
+    {
+        $this->get(route('account.status'))
+            ->assertRedirect(route('login'));
+    }
+
+    public function test_guest_cannot_logout(): void
+    {
+        $this->post(route('logout'))
+            ->assertRedirect(route('login'));
+    }
+
+    public function test_authenticated_user_cannot_access_login(): void
+    {
+        $user = $this->createUser();
+
+        $this->actingAs($user)
+            ->get(route('login'))
+            ->assertRedirect(route('dashboard'));
+    }
+
+    public function test_authenticated_user_cannot_access_register(): void
+    {
+        $user = $this->createUser();
+
+        $this->actingAs($user)
+            ->get(route('register'))
+            ->assertRedirect(route('dashboard'));
+    }
+
+    public function test_active_user_can_access_dashboard(): void
+    {
+        $user = $this->createUser();
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Halaman Dashboard');
+    }
+
+    public function test_pending_user_is_redirected_to_account_status(): void
+    {
+        $user = $this->createUser(
+            'user',
+            'pending'
+        );
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertRedirect(route('account.status'));
+    }
+
+    public function test_inactive_user_can_access_account_status(): void
+    {
+        $user = $this->createUser(
+            'user',
+            'inactive'
+        );
+
+        $this->actingAs($user)
+            ->get(route('account.status'))
+            ->assertOk()
+            ->assertSee('inactive');
+    }
+
+    public function test_active_user_is_redirected_from_account_status(): void
+    {
+        $user = $this->createUser();
+
+        $this->actingAs($user)
+            ->get(route('account.status'))
+            ->assertRedirect(route('dashboard'));
+    }
+
+    public function test_authenticated_user_can_logout(): void
+    {
+        $user = $this->createUser();
+
+        $this->actingAs($user)
+            ->post(route('logout'))
+            ->assertRedirect(route('login'));
+
+        $this->assertGuest();
+    }
+
+    public function test_logout_does_not_accept_get_request(): void
+    {
+        $this->get('/logout')
+            ->assertStatus(405);
+    }
+
+    public function test_login_processing_is_not_implemented(): void
+    {
+        $this->post(route('login.store'), [])
+            ->assertStatus(501);
+
+        $this->assertGuest();
+    }
+
+    public function test_registration_processing_is_not_implemented(): void
+    {
+        $this->post(route('register.store'), [])
+            ->assertStatus(501);
+
+        $this->assertDatabaseCount('users', 0);
+    }
+}

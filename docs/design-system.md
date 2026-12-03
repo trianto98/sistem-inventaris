@@ -239,3 +239,89 @@ and authentication restrictions.
 
 Interactive behavior requires browser testing.
 
+
+## 16. Navbar and Profile Dropdown
+
+Implemented during Stage 6.4.
+
+### Navbar
+
+The shared application navbar contains:
+
+- Current page title.
+- Responsive sidebar toggle.
+- Profile dropdown.
+- Reserved area for the future Notification Center.
+
+### Profile Dropdown
+
+Component:
+
+resources/views/components/layout/profile-dropdown.blade.php
+
+The component displays:
+
+- User initial avatar.
+- Authenticated user name.
+- Authenticated user email.
+- User role.
+- Account status.
+- Profile navigation.
+- Secure logout form.
+
+### Interaction
+
+The dropdown uses native HTML details and summary
+elements with Vanilla JavaScript enhancement.
+
+Supported behavior:
+
+- Click to open and close.
+- Click outside to close.
+- Escape to close.
+- Focus restoration after Escape.
+- Close when keyboard focus leaves the dropdown.
+- Close when the mobile sidebar opens.
+- Reset when crossing the desktop breakpoint.
+
+### Accessibility
+
+- Accessible name for the profile toggle.
+- aria-controls attribute.
+- JavaScript-synchronized aria-expanded state.
+- Keyboard navigation.
+- Visible focus indicators.
+- Reduced-motion preference support.
+
+### Security
+
+Account information is retrieved from the currently
+authenticated user.
+
+Sensitive credentials are not rendered.
+
+Logout uses the existing POST route and CSRF protection.
+
+Backend authentication and active account middleware
+remain responsible for access control.
+
+### JavaScript
+
+Module:
+
+resources/js/modules/dropdown.js
+
+No additional frontend dependency is required.
+
+### Current Limitations
+
+The Profile page will be implemented during Stage 6.9.
+
+Profile navigation remains unavailable until the
+profile.show route is registered.
+
+The Notification Center will be implemented
+during Stage 6.8.
+
+Interactive behavior requires browser testing.
+

@@ -1,399 +1,572 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
-@section('title', 'Persetujuan Registrasi')
+@section('title', 'Persetujuan Akun')
 
-@section('breadcrumb', 'Persetujuan Registrasi')
+@section('breadcrumb')
+
+    <a
+        href="{{ route('dashboard') }}"
+        class="hover:text-brand-blue hover:underline"
+    >
+        Beranda
+    </a>
+
+    <span class="mx-2" aria-hidden="true">/</span>
+
+    <span
+        class="font-medium text-app-text"
+        aria-current="page"
+    >
+        Persetujuan Akun
+    </span>
+
+@endsection
 
 @section('content')
 
-    {{-- Page heading --}}
-    <div class="mb-8 space-y-2">
+    @php
+        $filters = [
+            'pending' => 'Menunggu persetujuan',
+            'active' => 'Aktif',
+            'rejected' => 'Ditolak',
+        ];
 
-        <h1 class="text-2xl font-bold tracking-tight
-                   text-slate-900 sm:text-3xl">
-            Persetujuan Registrasi
-        </h1>
+        $oldTarget = old('approval_target');
 
-        <p class="text-sm text-slate-500">
-            Tinjau dan kelola pengajuan akun pengguna baru.
-        </p>
+        $oldTarget = is_scalar($oldTarget)
+            ? (string) $oldTarget
+            : '';
 
-    </div>
+        $oldNotes = old('notes', '');
 
-    {{-- Summary cards --}}
-    <div class="mb-8 grid gap-4 sm:grid-cols-3">
+        $oldNotes = is_string($oldNotes)
+            ? $oldNotes
+            : '';
+    @endphp
 
-        <div class="rounded-xl border border-slate-200
-                    bg-white p-5 shadow-sm">
+    <div id="account-approval-page" class="space-y-6">
 
-            <p class="text-sm font-medium text-slate-500">
-                Menunggu Persetujuan
-            </p>
+        {{-- Page heading --}}
+        <x-ui.page-heading
+            title="Persetujuan Registrasi"
+            description="Kelola persetujuan akun pengguna Sistem Inventaris."
+        />
 
-            <p class="mt-3 text-3xl font-bold text-amber-600">
-                {{ $counts['pending'] }}
-            </p>
+        {{-- Account statistics --}}
+        <section
+            id="account-approval-statistics"
+            aria-label="Ringkasan registrasi"
+            class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+        >
 
-            <p class="mt-2 text-xs text-slate-400">
-                Pengajuan belum diproses
-            </p>
-
-        </div>
-
-        <div class="rounded-xl border border-slate-200
-                    bg-white p-5 shadow-sm">
-
-            <p class="text-sm font-medium text-slate-500">
-                Pengguna Aktif
-            </p>
-
-            <p class="mt-3 text-3xl font-bold text-green-600">
-                {{ $counts['active'] }}
-            </p>
-
-            <p class="mt-2 text-xs text-slate-400">
-                Memiliki akses sistem
-            </p>
-
-        </div>
-
-        <div class="rounded-xl border border-slate-200
-                    bg-white p-5 shadow-sm">
-
-            <p class="text-sm font-medium text-slate-500">
-                Registrasi Ditolak
-            </p>
-
-            <p class="mt-3 text-3xl font-bold text-red-600">
-                {{ $counts['rejected'] }}
-            </p>
-
-            <p class="mt-2 text-xs text-slate-400">
-                Pengajuan tidak disetujui
-            </p>
-
-        </div>
-
-    </div>
-
-    {{-- Registration list --}}
-    <section class="overflow-hidden rounded-xl
-                    border border-slate-200 bg-white shadow-sm">
-
-        {{-- Search --}}
-        <div class="border-b border-slate-200 p-5">
-
-            <form
-                method="GET"
-                action="{{ route('admin.account-approvals.index') }}"
-                class="flex flex-col gap-3 sm:flex-row"
+            <x-ui.stat-card
+                id="approval-stat-pending"
+                label="Menunggu persetujuan"
+                :value="$counts['pending']"
+                description="Registrasi membutuhkan pemeriksaan"
+                tone="amber"
             >
-
-                <input
-                    type="hidden"
-                    name="status"
-                    value="{{ $status }}"
-                >
-
-                <label for="search" class="sr-only">
-                    Cari pengguna
-                </label>
-
-                <input
-                    type="search"
-                    id="search"
-                    name="search"
-                    value="{{ $search }}"
-                    maxlength="100"
-                    placeholder="Cari nama, email, atau departemen..."
-                    class="min-w-0 flex-1 rounded-lg
-                           border border-slate-300 px-4 py-2.5
-                           text-sm outline-none
-                           focus:border-brand-blue
-                           focus:ring-4 focus:ring-blue-100"
-                >
-
-                <button
-                    type="submit"
-                    class="rounded-lg bg-brand-blue
-                           px-5 py-2.5 text-sm font-semibold
-                           text-white hover:bg-brand-blue-dark"
-                >
-                    Cari
-                </button>
-
-                @if ($search !== '')
-                    <a
-                        href="{{ route(
-                            'admin.account-approvals.index',
-                            ['status' => $status]
-                        ) }}"
-                        class="rounded-lg border border-slate-300
-                               px-5 py-2.5 text-center text-sm
-                               font-medium text-slate-600
-                               hover:bg-slate-50"
+                <x-slot:icon>
+                    <svg
+                        viewBox="0 0 24 24"
+                        class="size-6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
                     >
-                        Reset
-                    </a>
-                @endif
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 2"/>
+                    </svg>
+                </x-slot:icon>
+            </x-ui.stat-card>
 
-            </form>
-        </div>
+            <x-ui.stat-card
+                id="approval-stat-active"
+                label="Akun aktif"
+                :value="$counts['active']"
+                description="Pengguna dengan status aktif"
+                tone="green"
+            >
+                <x-slot:icon>
+                    <svg
+                        viewBox="0 0 24 24"
+                        class="size-6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                        <path d="m17 11 2 2 4-4"/>
+                    </svg>
+                </x-slot:icon>
+            </x-ui.stat-card>
 
-        {{-- Status filters --}}
-        <nav class="flex flex-wrap gap-2
-                    border-b border-slate-200 p-4"
-             aria-label="Filter status registrasi">
+            <x-ui.stat-card
+                id="approval-stat-rejected"
+                label="Registrasi ditolak"
+                :value="$counts['rejected']"
+                description="Pengajuan akun yang tidak disetujui"
+                tone="red"
+            >
+                <x-slot:icon>
+                    <svg
+                        viewBox="0 0 24 24"
+                        class="size-6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                        <path d="m17 9 5 5m0-5-5 5"/>
+                    </svg>
+                </x-slot:icon>
+            </x-ui.stat-card>
 
-            @foreach ([
-                'pending' => 'Menunggu',
-                'active' => 'Aktif',
-                'rejected' => 'Ditolak',
-            ] as $key => $label)
+        </section>
 
-                <a
-                    href="{{ route(
-                        'admin.account-approvals.index',
-                        [
-                            'status' => $key,
-                            'search' => $search,
-                        ]
-                    ) }}"
-                    @if ($status === $key)
-                        aria-current="page"
-                    @endif
-                    @class([
-                        'rounded-lg px-4 py-2 text-sm font-medium',
-                        'bg-blue-100 text-blue-700'
-                            => $status === $key,
-                        'text-slate-600 hover:bg-slate-100'
-                            => $status !== $key,
-                    ])
+        {{-- Account approval information --}}
+        <x-ui.alert
+            tone="info"
+            title="Informasi persetujuan"
+        >
+            Hanya registrasi pengguna biasa yang dapat diproses
+            melalui halaman ini. Akun yang disetujui dapat
+            mengakses sistem, sedangkan akun yang ditolak
+            tidak memperoleh akses operasional.
+        </x-ui.alert>
+
+        {{-- Approval list --}}
+        <section
+            id="account-approval-list"
+            class="min-w-0 overflow-hidden rounded-xl
+                   border border-app-border
+                   bg-app-surface shadow-sm"
+        >
+
+            {{-- Search and filter --}}
+            <div class="space-y-4 border-b
+                        border-app-border p-4 sm:p-6">
+
+                <form
+                    id="account-approval-search-form"
+                    method="GET"
+                    action="{{ route('admin.account-approvals.index') }}"
+                    class="flex flex-wrap items-end gap-3"
                 >
-                    {{ $label }} ({{ $counts[$key] }})
-                </a>
 
-            @endforeach
+                    <input
+                        type="hidden"
+                        name="status"
+                        value="{{ $status }}"
+                    >
 
-        </nav>
+                    <div class="min-w-0 flex-1 basis-56">
 
-        {{-- User records --}}
-        <div class="divide-y divide-slate-200">
-
-            @forelse ($users as $user)
-
-                <article class="p-5 sm:p-6">
-
-                    <div class="flex flex-wrap items-start
-                                justify-between gap-4">
-
-                        <div class="flex min-w-0 items-start gap-4">
-
-                            <div class="flex size-12 shrink-0
-                                        items-center justify-center
-                                        rounded-full bg-blue-100
-                                        font-bold text-blue-700">
-
-                                {{ mb_strtoupper(
-                                    mb_substr($user->name, 0, 1)
-                                ) }}
-
-                            </div>
-
-                            <div class="min-w-0 space-y-1">
-
-                                <h2 class="wrap-break-word
-                                           font-semibold text-slate-900">
-                                    {{ $user->name }}
-                                </h2>
-
-                                <p class="wrap-break-word
-                                          text-sm text-slate-500">
-                                    {{ $user->email }}
-                                </p>
-
-                                <p class="text-sm text-slate-500">
-                                    {{ $user->department ?? 'Departemen belum diisi' }}
-                                </p>
-
-                                <p class="text-xs text-slate-400">
-                                    Telepon: {{ $user->phone ?? '-' }}
-                                </p>
-
-                                <p class="text-xs text-slate-400">
-                                    Mendaftar:
-                                    {{ $user->created_at?->translatedFormat('d F Y, H:i') }}
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                        <x-ui.account-status :status="$user->status" />
+                        <x-ui.input
+                            id="approval-search"
+                            name="search"
+                            label="Cari pengguna"
+                            type="search"
+                            :value="$search"
+                            placeholder="Nama, email, atau departemen..."
+                            maxlength="100"
+                        />
 
                     </div>
 
-                    @if ($user->status === 'pending')
+                    <x-ui.button type="submit">
 
-                        <form
-                            method="POST"
-                            action="{{ route(
-                                'admin.account-approvals.update',
-                                $user
-                            ) }}"
-                            class="mt-5 space-y-4 rounded-lg
-                                   border border-slate-200
-                                   bg-slate-50 p-4"
+                        <svg
+                            viewBox="0 0 24 24"
+                            class="size-4"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
                         >
-                            @csrf
-                            @method('PATCH')
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="m16 16 5 5"/>
+                        </svg>
 
-                            <div class="space-y-2">
+                        Cari
 
-                                <label
-                                    for="notes-{{ $user->id }}"
-                                    class="block text-sm font-medium
-                                           text-slate-700"
-                                >
-                                    Catatan keputusan
-                                </label>
+                    </x-ui.button>
 
-                                <textarea
-                                    id="notes-{{ $user->id }}"
-                                    name="notes"
-                                    rows="3"
-                                    maxlength="1000"
-                                    placeholder="Masukkan catatan persetujuan atau alasan penolakan..."
-                                    class="block w-full rounded-lg
-                                           border border-slate-300
-                                           bg-white px-3 py-2
-                                           text-sm outline-none
-                                           focus:border-brand-blue
-                                           focus:ring-4 focus:ring-blue-100"
-                                ></textarea>
+                    @if (filled($search))
 
-                                <p class="text-xs text-slate-500">
-                                    Opsional untuk persetujuan.
-                                    Wajib diisi apabila akun ditolak.
-                                </p>
-
-                            </div>
-
-                            <div class="grid gap-3 sm:grid-cols-2">
-
-                                <button
-                                    type="submit"
-                                    name="decision"
-                                    value="approved"
-                                    data-confirm="Setujui registrasi pengguna ini?"
-                                    class="rounded-lg bg-green-700
-                                           px-4 py-3 text-sm
-                                           font-semibold text-white
-                                           hover:bg-green-800"
-                                >
-                                    Setujui akun
-                                </button>
-
-                                <button
-                                    type="submit"
-                                    name="decision"
-                                    value="rejected"
-                                    data-confirm="Tolak registrasi pengguna ini?"
-                                    class="rounded-lg border
-                                           border-red-300 bg-white
-                                           px-4 py-3 text-sm
-                                           font-semibold text-red-700
-                                           hover:bg-red-50"
-                                >
-                                    Tolak akun
-                                </button>
-
-                            </div>
-
-                        </form>
-
-                    @elseif ($user->status === 'active')
-
-                        <div class="mt-4 rounded-lg bg-green-50
-                                    p-4 text-sm text-green-800">
-
-                            <p>
-                                Disetujui oleh:
-                                <strong>
-                                    {{ $user->approver?->name ?? '-' }}
-                                </strong>
-                            </p>
-
-                            <p class="mt-1 text-xs">
-                                {{ $user->approved_at?->translatedFormat('d F Y, H:i') ?? '-' }}
-                            </p>
-
-                        </div>
-
-                    @elseif ($user->status === 'rejected')
-
-                        <div class="mt-4 rounded-lg bg-red-50
-                                    p-4 text-sm text-red-800">
-
-                            <p class="font-semibold">
-                                Alasan penolakan
-                            </p>
-
-                            <p class="mt-1 wrap-break-word whitespace-pre-line">
-                                {{ $user->rejection_reason ?? '-' }}
-                            </p>
-
-                        </div>
+                        <x-ui.button
+                            variant="secondary"
+                            :href="route(
+                                'admin.account-approvals.index',
+                                ['status' => $status]
+                            )"
+                        >
+                            Reset
+                        </x-ui.button>
 
                     @endif
 
-                </article>
+                </form>
 
-            @empty
+                <nav
+                    aria-label="Filter status registrasi"
+                    class="flex flex-wrap items-center gap-2"
+                >
 
-                <div class="px-6 py-16 text-center">
+                    @foreach ($filters as $key => $label)
 
-                    <svg
-                        viewBox="0 0 24 24"
-                        class="mx-auto mb-4 size-12 text-slate-300"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        aria-hidden="true"
+                        <a
+                            href="{{ route(
+                                'admin.account-approvals.index',
+                                [
+                                    'status' => $key,
+                                    'search' => $search,
+                                ]
+                            ) }}"
+
+                            @if ($status === $key)
+                                aria-current="page"
+                            @endif
+
+                            @class([
+                                'inline-flex items-center gap-2',
+                                'rounded-lg px-3 py-2 text-sm font-medium',
+                                'transition-colors',
+                                'focus-visible:outline-2',
+                                'focus-visible:outline-offset-2',
+                                'focus-visible:outline-brand-blue',
+                                'bg-brand-blue text-white'
+                                    => $status === $key,
+                                'text-slate-600 hover:bg-slate-100'
+                                    => $status !== $key,
+                            ])
+                        >
+                            {{ $label }}
+
+                            <span @class([
+                                'rounded-full px-2 py-0.5',
+                                'text-xs tabular-nums',
+                                'bg-white/20'
+                                    => $status === $key,
+                                'bg-slate-100 text-slate-600'
+                                    => $status !== $key,
+                            ])>
+                                {{ number_format(
+                                    $counts[$key],
+                                    0, ',', '.'
+                                ) }}
+                            </span>
+
+                        </a>
+
+                    @endforeach
+
+                </nav>
+
+            </div>
+
+            {{-- Registration records --}}
+            <div class="divide-y divide-app-border">
+
+                @forelse ($users as $account)
+
+                    <article
+                        id="approval-account-{{ $account->id }}"
+                        class="min-w-0 p-4 sm:p-6"
                     >
-                        <circle cx="12" cy="8" r="4"/>
-                        <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
-                    </svg>
 
-                    <h2 class="font-semibold text-slate-700">
-                        Tidak ada pengguna
-                    </h2>
+                        {{-- Account identity --}}
+                        <div class="flex flex-wrap items-start
+                                    justify-between gap-4">
 
-                    <p class="mt-2 text-sm text-slate-500">
-                        Tidak ada pengajuan yang sesuai
-                        dengan filter atau pencarian.
-                    </p>
+                            <div class="flex min-w-0 flex-1
+                                        items-start gap-3">
+
+                                <div
+                                    class="flex size-12 shrink-0
+                                           items-center justify-center
+                                           rounded-full bg-blue-50
+                                           text-lg font-semibold
+                                           text-brand-blue"
+                                    aria-hidden="true"
+                                >
+                                    {{ mb_strtoupper(
+                                        mb_substr(
+                                            trim($account->name),
+                                            0,
+                                            1
+                                        )
+                                    ) }}
+                                </div>
+
+                                <div class="min-w-0 space-y-1">
+
+                                    <h2 class="wrap-break-word
+                                               text-base font-semibold
+                                               text-app-text">
+                                        {{ $account->name }}
+                                    </h2>
+
+                                    <p class="wrap-break-word
+                                              text-sm text-app-muted">
+                                        {{ $account->email }}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <x-ui.account-status
+                                :status="$account->status"
+                            />
+
+                        </div>
+
+                        {{-- Account details --}}
+                        <dl class="mt-5 grid gap-4 rounded-lg
+                                   bg-slate-50 p-4
+                                   sm:grid-cols-2 xl:grid-cols-3">
+
+                            <div>
+
+                                <dt class="text-xs text-app-muted">
+                                    Departemen
+                                </dt>
+
+                                <dd class="mt-1 wrap-break-word
+                                           text-sm font-medium
+                                           text-app-text">
+                                    {{ $account->department ?? '-' }}
+                                </dd>
+
+                            </div>
+
+                            <div>
+
+                                <dt class="text-xs text-app-muted">
+                                    Nomor telepon
+                                </dt>
+
+                                <dd class="mt-1 wrap-break-word
+                                           text-sm font-medium
+                                           text-app-text">
+                                    {{ $account->phone ?? '-' }}
+                                </dd>
+
+                            </div>
+
+                            <div>
+
+                                <dt class="text-xs text-app-muted">
+                                    Tanggal registrasi
+                                </dt>
+
+                                <dd class="mt-1 text-sm font-medium
+                                           text-app-text">
+                                    {{ $account->created_at
+                                        ->translatedFormat(
+                                            'd F Y, H:i'
+                                        ) }}
+                                </dd>
+
+                            </div>
+
+                        </dl>
+
+                        {{-- Pending account actions --}}
+                        @if ($account->status === 'pending')
+
+                            <form
+                                id="approval-form-{{ $account->id }}"
+                                method="POST"
+                                action="{{ route(
+                                    'admin.account-approvals.update',
+                                    $account
+                                ) }}"
+                                class="mt-5 space-y-4"
+                            >
+
+                                @csrf
+                                @method('PATCH')
+
+                                <input
+                                    type="hidden"
+                                    name="approval_target"
+                                    value="{{ $account->id }}"
+                                >
+
+                                @php
+                                    $isOldTarget =
+                                        (string) $oldTarget
+                                        === (string) $account->id;
+
+                                    $notesError = $isOldTarget
+                                        ? $errors->first('notes')
+                                        : null;
+                                @endphp
+
+                                <div class="space-y-2">
+
+                                    <label
+                                        for="approval-notes-{{ $account->id }}"
+                                        class="block text-sm font-medium
+                                               text-app-text"
+                                    >
+                                        Catatan atau alasan penolakan
+                                    </label>
+
+                                    <textarea
+                                        id="approval-notes-{{ $account->id }}"
+                                        name="notes"
+                                        rows="3"
+                                        maxlength="1000"
+                                        placeholder="Masukkan catatan..."
+                                        aria-describedby="approval-notes-help-{{ $account->id }}{{ $notesError ? ' approval-notes-error-'.$account->id : '' }}"
+
+                                        @if ($notesError)
+                                            aria-invalid="true"
+                                        @endif
+
+                                        @class([
+                                            'block w-full resize-y rounded-lg',
+                                            'border bg-white px-3 py-2.5',
+                                            'text-sm text-app-text',
+                                            'placeholder:text-slate-400',
+                                            'focus:outline-2',
+                                            'focus:outline-brand-blue',
+                                            'border-red-400'
+                                                => filled($notesError),
+                                            'border-app-border'
+                                                => blank($notesError),
+                                        ])
+                                    >{{ $isOldTarget ? $oldNotes : '' }}</textarea>
+
+                                    <p
+                                        id="approval-notes-help-{{ $account->id }}"
+                                        class="text-xs text-app-muted"
+                                    >
+                                        Catatan bersifat opsional
+                                        untuk persetujuan, tetapi
+                                        wajib diisi untuk penolakan.
+                                    </p>
+
+                                    @if ($notesError)
+
+                                        <p
+                                            id="approval-notes-error-{{ $account->id }}"
+                                            class="text-xs text-red-700"
+                                        >
+                                            {{ $notesError }}
+                                        </p>
+
+                                    @endif
+
+                                </div>
+
+                                <div class="flex flex-wrap
+                                            justify-end gap-3">
+
+                                    <x-ui.button
+                                        type="submit"
+                                        variant="danger"
+                                        name="decision"
+                                        value="rejected"
+                                        :data-confirm="'Tolak registrasi '.$account->name.'?'"
+                                    >
+                                        Tolak akun
+                                    </x-ui.button>
+
+                                    <x-ui.button
+                                        type="submit"
+                                        variant="success"
+                                        name="decision"
+                                        value="approved"
+                                        :data-confirm="'Setujui registrasi '.$account->name.'?'"
+                                    >
+                                        Setujui akun
+                                    </x-ui.button>
+
+                                </div>
+
+                            </form>
+
+                        @elseif ($account->status === 'active')
+
+                            <x-ui.alert
+                                tone="success"
+                                title="Akun telah disetujui"
+                                class="mt-5"
+                            >
+
+                                <p>
+                                    Disetujui oleh:
+                                    {{ $account->approver?->name ?? '-' }}
+                                </p>
+
+                                <p class="mt-1">
+                                    Waktu persetujuan:
+                                    {{ $account->approved_at
+                                        ?->translatedFormat(
+                                            'd F Y, H:i'
+                                        ) ?? '-' }}
+                                </p>
+
+                            </x-ui.alert>
+
+                        @elseif ($account->status === 'rejected')
+
+                            <x-ui.alert
+                                tone="danger"
+                                title="Registrasi ditolak"
+                                class="mt-5"
+                            >
+
+                                <p class="whitespace-pre-wrap wrap-break-word">{{ $account->rejection_reason ?? 'Tidak ada alasan penolakan.' }}</p>
+
+                            </x-ui.alert>
+
+                        @endif
+
+                    </article>
+
+                @empty
+
+                    <x-ui.empty-state
+                        title="Tidak ada data pengguna"
+                        description="Tidak ditemukan registrasi yang sesuai dengan filter atau pencarian."
+                    />
+
+                @endforelse
+
+            </div>
+
+            {{-- Pagination --}}
+            @if ($users->hasPages())
+
+                <div class="border-t border-app-border
+                            p-4 sm:px-6">
+
+                    {{ $users->links() }}
 
                 </div>
 
-            @endforelse
+            @endif
 
-        </div>
+        </section>
 
-        {{-- Pagination --}}
-        @if ($users->hasPages())
-            <div class="border-t border-slate-200 p-5">
-                {{ $users->links() }}
-            </div>
-        @endif
-
-        <div class="border-t border-slate-200
-                    px-5 py-4 text-xs text-slate-500">
-
-            Total {{ $users->total() }} pengguna
-
-        </div>
-
-    </section>
+    </div>
 
 @endsection

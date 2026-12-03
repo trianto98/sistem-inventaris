@@ -296,3 +296,17 @@ Displayed availability does not reserve stock.
 Stock availability must be validated again
 during the future loan approval process.
 
+## 12. Account Approval Integration
+
+Implemented during Stage 6.11.
+
+The account approval page now uses the shared
+application layout.
+
+Sidebar navigation, personal notifications,
+profile dropdown, and flash messages are available
+without duplicating layout code.
+
+The existing account approval business logic
+and authorization rules remain unchanged.
+

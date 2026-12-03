@@ -382,3 +382,17 @@ at /dev/ui-preview for active Superadmin accounts.
 Detailed component documentation is available
 in docs/ui-components.md.
 
+## 20. Account Approval Integration
+
+The account approval interface uses the shared
+application layout and reusable UI components.
+
+Existing account approval actions retain the
+submitter-based confirmation mechanism.
+
+Each pending account has an independent
+approval form with a unique HTML identifier.
+
+The temporary administrator layout is no longer
+required by the account approval page.
+

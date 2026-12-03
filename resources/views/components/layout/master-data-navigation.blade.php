@@ -2,6 +2,8 @@
     $actor = auth()->user();
 
     $modules = [
+        ['label' => 'Stok', 'route' => 'admin.master-data.stocks.index', 'pattern' => 'admin.master-data.stocks.*'],
+        ['label' => 'Mutasi Stok', 'route' => 'admin.master-data.stock-movements.index', 'pattern' => 'admin.master-data.stock-movements.*'],
         ['label' => 'Gudang', 'route' => 'admin.master-data.warehouses.index', 'pattern' => 'admin.master-data.warehouses.*'],
         ['label' => 'Barang', 'route' => 'admin.master-data.items.index', 'pattern' => 'admin.master-data.items.*'],
         [

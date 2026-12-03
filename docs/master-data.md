@@ -112,14 +112,14 @@ corresponding routes are registered.
 
 - Stage 7.1: Master Data Architecture
 - Stage 7.2: Category CRUD — Implemented
-- Stage 7.3: Warehouse CRUD — Planned
-- Stage 7.4: Item CRUD — Planned
-- Stage 7.5: Item Image Management — Planned
-- Stage 7.6: Stock Management — Planned
-- Stage 7.7: Stock In and Stock Out — Planned
-- Stage 7.8: Stock Adjustment — Planned
-- Stage 7.9: Stock Movement History — Planned
-- Stage 7.10: Inventory Catalog — Planned
+- Stage 7.3: Warehouse CRUD — Implemented
+- Stage 7.4: Item CRUD — Implemented
+- Stage 7.5: Item Image Management — Implemented
+- Stage 7.6: Stock Management — Implemented (local verification required for Batch 2)
+- Stage 7.7: Stock In and Stock Out — Implemented (local verification required for Batch 2)
+- Stage 7.8: Stock Adjustment — Implemented (local verification required for Batch 2)
+- Stage 7.9: Stock Movement History — Implemented (local verification required for Batch 2)
+- Stage 7.10: Inventory Catalog — Implemented (local verification required for Batch 2)
 - Stage 7.11: Integration — Planned
 - Stage 7.12: Testing and Finalization — Planned
 
@@ -173,3 +173,7 @@ See category-management.md for implementation details.
 ## Warehouse and Item Management (7.3–7.5)
 
 See warehouse-item-management.md. Verification pending until local tests pass.
+
+## Stock and catalog
+
+See stock-catalog.md. Local verification required.

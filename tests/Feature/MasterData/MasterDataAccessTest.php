@@ -181,18 +181,44 @@ class MasterDataAccessTest extends DatabaseTestCase
         );
     }
 
-    public function test_unavailable_modules_do_not_create_broken_links(): void
+    
+    public function test_all_master_data_modules_have_valid_navigation_links(): void
     {
         $admin = $this->createUser('admin');
 
-        $this->actingAs($admin)
-            ->get(route('admin.master-data.index'))
-            ->assertOk()
-            ->assertSee('Dalam pengembangan')
+        $routes = [
+            'admin.master-data.categories.index',
+            'admin.master-data.warehouses.index',
+            'admin.master-data.items.index',
+            'admin.master-data.stocks.index',
+            'admin.master-data.stock-movements.index',
+            'catalog.index',
+        ];
+
+        $response = $this->actingAs($admin)
+            ->get(route('admin.master-data.index'));
+
+        $response->assertOk()
+            ->assertDontSee('Dalam pengembangan')
             ->assertSee('Kategori barang')
             ->assertSee('Gudang')
             ->assertSee('Mutasi stok');
+
+        foreach ($routes as $routeName) {
+            $this->assertTrue(
+                \Illuminate\Support\Facades\Route::has($routeName)
+            );
+
+            $response->assertSee(
+                'href="'.route($routeName).'"',
+                false
+            );
+
+            $this->get(route($routeName))
+                ->assertOk();
+        }
     }
+
 
     public function test_opening_master_data_does_not_modify_inventory(): void
     {

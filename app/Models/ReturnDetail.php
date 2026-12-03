@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class ReturnDetail extends Model
 {
@@ -39,5 +40,10 @@ class ReturnDetail extends Model
     public function loanDetail(): BelongsTo
     {
         return $this->belongsTo(LoanDetail::class);
+    }
+
+    public function stockMovement(): HasOne
+    {
+        return $this->hasOne(StockMovement::class);
     }
 }

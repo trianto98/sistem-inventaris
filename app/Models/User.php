@@ -113,4 +113,28 @@ class User extends Authenticatable
             'rejected_by'
         );
     }
+
+    public function accountApprovals(): HasMany
+    {
+        return $this->hasMany(
+            Approval::class,
+            'account_user_id'
+        );
+    }
+
+    public function performedApprovals(): HasMany
+    {
+        return $this->hasMany(
+            Approval::class,
+            'actor_id'
+        );
+    }
+
+    public function stockMovements(): HasMany
+    {
+        return $this->hasMany(
+            StockMovement::class,
+            'actor_id'
+        );
+    }
 }

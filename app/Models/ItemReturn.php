@@ -110,4 +110,12 @@ class ItemReturn extends Model
     {
         return (int) $this->details()->sum('quantity');
     }
+
+    public function approvals(): HasMany
+    {
+        return $this->hasMany(
+            Approval::class,
+            'return_id'
+        );
+    }
 }

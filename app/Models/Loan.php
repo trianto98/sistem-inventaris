@@ -132,4 +132,9 @@ class Loan extends Model
         return $this->status->isOutstanding()
             && $this->totalRemaining() > 0;
     }
+
+    public function approvals(): HasMany
+    {
+        return $this->hasMany(Approval::class);
+    }
 }

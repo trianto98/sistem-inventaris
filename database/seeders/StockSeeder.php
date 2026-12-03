@@ -2,10 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Enums\StockMovementType;
 use App\Models\Item;
 use App\Models\Stock;
 use App\Models\Warehouse;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class StockSeeder extends Seeder
 {
@@ -26,24 +28,47 @@ class StockSeeder extends Seeder
             ['ITM-010', 'WH-003', 20, 5],
         ];
 
-        foreach ($stocks as [$itemCode, $warehouseCode, $quantity, $minimum]) {
-            $item = Item::where('code', $itemCode)
-                ->firstOrFail();
-
-            $warehouse = Warehouse::where('code', $warehouseCode)
-                ->firstOrFail();
-
-            Stock::firstOrCreate(
-                [
-                    'item_id' => $item->id,
-                    'warehouse_id' => $warehouse->id,
-                ],
-                [
-                    'quantity_total' => $quantity,
-                    'quantity_available' => $quantity,
-                    'minimum_stock' => $minimum,
+        DB::transaction(function () use ($stocks) {
+            foreach (
+                $stocks as [
+                    $itemCode,
+                    $warehouseCode,
+                    $quantity,
+                    $minimum
                 ]
-            );
-        }
+            ) {
+                $item = Item::where('code', $itemCode)
+                    ->firstOrFail();
+
+                $warehouse = Warehouse::where(
+                    'code',
+                    $warehouseCode
+                )->firstOrFail();
+
+                $stock = Stock::firstOrCreate(
+                    [
+                        'item_id' => $item->id,
+                        'warehouse_id' => $warehouse->id,
+                    ],
+                    [
+                        'quantity_total' => $quantity,
+                        'quantity_available' => $quantity,
+                        'minimum_stock' => $minimum,
+                    ]
+                );
+
+                if ($stock->wasRecentlyCreated) {
+                    $stock->movements()->create([
+                        'type' => StockMovementType::Opening,
+                        'total_before' => 0,
+                        'total_after' => $stock->quantity_total,
+                        'available_before' => 0,
+                        'available_after' => $stock->quantity_available,
+                        'notes' => 'Saldo awal dari StockSeeder.',
+                        'occurred_at' => now(),
+                    ]);
+                }
+            }
+        });
     }
 }

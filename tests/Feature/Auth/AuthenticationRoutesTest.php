@@ -136,11 +136,19 @@ class AuthenticationRoutesTest extends DatabaseTestCase
         $this->assertGuest();
     }
 
-    public function test_registration_processing_is_not_implemented(): void
+    public function test_registration_requires_valid_input(): void
     {
-        $this->post(route('register.store'), [])
-            ->assertStatus(501);
+        $this->from(route('register'))
+            ->post(route('register.store'), [])
+            ->assertRedirect(route('register'))
+            ->assertSessionHasErrors([
+                'name',
+                'email',
+                'password',
+            ]);
 
         $this->assertDatabaseCount('users', 0);
+
+        $this->assertGuest();
     }
 }

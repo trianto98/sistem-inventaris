@@ -16,6 +16,7 @@ Route::middleware('guest')->group(function () {
         ->name('register');
 
     Route::post('/register', [RegisterController::class, 'store'])
+        ->middleware('throttle:5,1')
         ->name('register.store');
 });
 

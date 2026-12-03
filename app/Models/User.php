@@ -92,4 +92,25 @@ class User extends Authenticatable
             'rejected_by'
         );
     }
+
+    public function returns(): HasMany
+    {
+        return $this->hasMany(ItemReturn::class);
+    }
+
+    public function approvedReturns(): HasMany
+    {
+        return $this->hasMany(
+            ItemReturn::class,
+            'approved_by'
+        );
+    }
+
+    public function rejectedReturns(): HasMany
+    {
+        return $this->hasMany(
+            ItemReturn::class,
+            'rejected_by'
+        );
+    }
 }

@@ -121,4 +121,15 @@ class Loan extends Model
         return $this->totalQuantity()
             - $this->totalReturned();
     }
+
+    public function returns(): HasMany
+    {
+        return $this->hasMany(ItemReturn::class);
+    }
+
+    public function canRequestReturn(): bool
+    {
+        return $this->status->isOutstanding()
+            && $this->totalRemaining() > 0;
+    }
 }

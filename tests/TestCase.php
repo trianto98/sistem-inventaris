@@ -12,16 +12,6 @@ abstract class TestCase extends BaseTestCase
     {
         $connection = DB::connection();
 
-        dump([
-            'app_environment' => $this->app->environment(),
-            'database_default' => config('database.default'),
-            'database_driver' => $connection->getDriverName(),
-            'database_name' => $connection->getDatabaseName(),
-            'database_username' => $connection->getConfig('username'),
-            'config_cached' => $this->app->configurationIsCached(),
-            'environment_file' => $this->app->environmentFile(),
-        ]);
-
         if (
             ! $this->app->environment('testing')
             || $connection->getDriverName() !== 'pgsql'

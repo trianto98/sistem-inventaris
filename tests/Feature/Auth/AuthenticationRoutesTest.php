@@ -71,7 +71,8 @@ class AuthenticationRoutesTest extends DatabaseTestCase
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Halaman Dashboard');
+            ->assertViewIs('dashboard.index')
+            ->assertSee('Selamat datang');
     }
 
     public function test_pending_user_is_redirected_to_account_status(): void

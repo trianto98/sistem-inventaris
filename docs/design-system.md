@@ -135,3 +135,36 @@ during Stage 6.1.
 The main layout, responsive sidebar, navbar,
 role-based dashboards and reusable components
 are implemented during subsequent stages.
+
+## 14. Main Application Layout
+
+Implemented during Stage 6.2.
+
+The main application layout is located at:
+
+resources/views/layouts/app.blade.php
+
+Shared layout components:
+
+- Sidebar
+- Sidebar Link
+- Navbar
+- Flash Message
+- Footer
+
+The layout is shared by authenticated and active users.
+
+Navigation visibility is determined by user roles.
+Backend middleware remains responsible for authorization.
+
+The temporary dashboard displays authenticated user
+information without exposing sensitive credentials.
+
+The desktop sidebar uses the sidebar design token.
+On mobile, navigation is temporarily displayed above
+the main content.
+
+The mobile drawer will be implemented in Stage 6.3.
+
+The admin account approval page retains its existing
+layout until integration in Stage 6.11.

@@ -1,0 +1,145 @@
+@php
+    $currentUser = auth()->user();
+
+    $canManageAccounts = $currentUser->isAdmin()
+        || $currentUser->isSuperadmin();
+@endphp
+
+<aside
+    id="app-sidebar"
+    class="flex w-full shrink-0 flex-col
+           bg-sidebar text-sidebar-text
+           lg:sticky lg:top-0 lg:h-dvh lg:w-sidebar"
+>
+    {{-- Branding --}}
+    <div class="border-b border-white/10 px-5 py-5">
+
+        <a
+            href="{{ route('dashboard') }}"
+            class="block rounded-lg
+                   focus-visible:outline-2
+                   focus-visible:outline-offset-4
+                   focus-visible:outline-white"
+        >
+            <x-auth.brand class="text-white" />
+        </a>
+
+    </div>
+
+    {{-- Navigation --}}
+    <nav
+        class="flex-1 space-y-6 px-4 py-5 lg:overflow-y-auto"
+        aria-label="Navigasi utama"
+    >
+
+        {{-- Main menu --}}
+        <div class="space-y-2">
+
+            <p class="px-3 text-xs font-semibold
+                      tracking-wider text-sidebar-muted">
+                MENU UTAMA
+            </p>
+
+            <x-layout.sidebar-link
+                :href="route('dashboard')"
+                :active="request()->routeIs('dashboard')"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    class="size-5 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <rect x="3" y="3" width="7" height="9" rx="1"/>
+                    <rect x="14" y="3" width="7" height="5" rx="1"/>
+                    <rect x="14" y="12" width="7" height="9" rx="1"/>
+                    <rect x="3" y="16" width="7" height="5" rx="1"/>
+                </svg>
+
+                <span>Dashboard</span>
+            </x-layout.sidebar-link>
+
+        </div>
+
+        {{-- Administration menu --}}
+        @if ($canManageAccounts)
+
+            <div class="space-y-2">
+
+                <p class="px-3 text-xs font-semibold
+                          tracking-wider text-sidebar-muted">
+                    ADMINISTRASI
+                </p>
+
+                <x-layout.sidebar-link
+                    :href="route('admin.account-approvals.index')"
+                    :active="request()->routeIs('admin.account-approvals.*')"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        class="size-5 shrink-0"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M2 21v-2a7 7 0 0 1 12-5"/>
+                        <path d="m16 17 2 2 4-4"/>
+                    </svg>
+
+                    <span>Persetujuan Akun</span>
+                </x-layout.sidebar-link>
+
+            </div>
+
+        @endif
+
+    </nav>
+
+    {{-- Sidebar bottom --}}
+    <div class="border-t border-white/10 p-4">
+
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+
+            <button
+                type="submit"
+                class="flex w-full items-center gap-3
+                       rounded-lg px-3 py-2.5 text-sm
+                       font-medium text-sidebar-text
+                       transition-colors
+                       hover:bg-sidebar-hover hover:text-white
+                       focus-visible:outline-2
+                       focus-visible:outline-offset-2
+                       focus-visible:outline-white"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    class="size-5 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M10 4H5v16h5"/>
+                    <path d="M10 12h11"/>
+                    <path d="m17 8 4 4-4 4"/>
+                </svg>
+
+                <span>Keluar dari akun</span>
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>

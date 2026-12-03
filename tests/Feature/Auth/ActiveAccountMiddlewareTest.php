@@ -21,7 +21,8 @@ class ActiveAccountMiddlewareTest extends DatabaseTestCase
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Halaman Dashboard');
+            ->assertViewIs('dashboard.index')
+            ->assertSee('Selamat datang');
     }
 
     public function test_active_admin_can_access_dashboard(): void
@@ -182,7 +183,8 @@ class ActiveAccountMiddlewareTest extends DatabaseTestCase
         // Akun yang sudah aktif dapat mengakses dashboard.
         $this->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Halaman Dashboard');
+            ->assertViewIs('dashboard.index')
+            ->assertSee('Selamat datang');
 
         $this->assertAuthenticatedAs($user);
 

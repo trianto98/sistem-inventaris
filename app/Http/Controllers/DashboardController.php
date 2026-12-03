@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Response;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): View
     {
-        return response('Halaman Dashboard');
+        return view('dashboard.index', [
+            'user' => $request->user(),
+        ]);
     }
 }

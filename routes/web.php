@@ -31,3 +31,4 @@ require __DIR__.'/master-data.php';
 
 require __DIR__.'/catalog.php';
 require __DIR__.'/transactions.php';
+require __DIR__.'/reports.php';

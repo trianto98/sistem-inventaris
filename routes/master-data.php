@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\MasterData\CategoryController;
+use App\Http\Controllers\Admin\MasterData\ItemController;
 use App\Http\Controllers\Admin\MasterData\MasterDataController;
+use App\Http\Controllers\Admin\MasterData\WarehouseController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware([
@@ -22,4 +24,7 @@ Route::middleware([
             'categories',
             CategoryController::class
         );
+        Route::get('items/{item}/photo', [ItemController::class, 'photo'])->name('items.photo');
+        Route::resource('warehouses', WarehouseController::class);
+        Route::resource('items', ItemController::class);
     });

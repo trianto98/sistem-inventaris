@@ -2,6 +2,8 @@
     $actor = auth()->user();
 
     $modules = [
+        ['label' => 'Gudang', 'route' => 'admin.master-data.warehouses.index', 'pattern' => 'admin.master-data.warehouses.*'],
+        ['label' => 'Barang', 'route' => 'admin.master-data.items.index', 'pattern' => 'admin.master-data.items.*'],
         [
             'label' => 'Kategori',
             'route' => 'admin.master-data.categories.index',

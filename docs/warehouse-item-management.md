@@ -1,0 +1,7 @@
+# Warehouse and item management (7.3–7.5)
+
+Active administrators manage warehouses and items through resource routes. Warehouse code is unique; location is required. Item code is unique; category, name and unit are required. Existing database constraints are retained. Deletion requires inactive records without stock records. Deactivation is blocked for allocated stocks or pending/outstanding loans. Item category and unit cannot change after stock records exist. All successful mutations and audit logs share a database transaction. Stock balances are not modified.
+
+Item photos are optional JPEG, PNG or WebP, maximum 2 MiB and 4096×4096. Files use generated names on the private local disk, served through an administrator-only route. Replacement/removal cleans the old file after the service transaction succeeds; a failed save cleans the new file. Filesystem operations are not database-atomic; crashes or failed cleanup can leave orphan files. This service is intended to be called outside an enclosing transaction. Catalog access to photos is deferred to the catalog stage. No new dependencies or migrations. Cross-module locking and simultaneous requests still need integration testing.
+
+Run `php artisan test --filter='WarehouseManagementTest|ItemManagementTest'` and the full suite. Browser checks: create/edit/detail/search/filter/deactivate/delete temporary records, upload/replace/remove photo, verify restricted role access.

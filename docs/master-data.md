@@ -169,3 +169,7 @@ inventory dependencies and unfinished loans.
 
 See category-management.md for implementation details.
 
+
+## Warehouse and Item Management (7.3–7.5)
+
+See warehouse-item-management.md. Verification pending until local tests pass.

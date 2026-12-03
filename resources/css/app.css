@@ -6,11 +6,36 @@
 @source '../**/*.js';
 
 @theme {
+    /* Fonts */
     --font-sans: Arial, Helvetica, sans-serif;
 
+    /* Colors */
     --color-brand-navy: #102547;
     --color-brand-blue: #2563eb;
     --color-brand-blue-dark: #1d4ed8;
+
+    /* Sidebar */
+    --color-sidebar: #102547;
+    --color-sidebar-hover: #1e3a5f;
+    --color-sidebar-text: #dbeafe;
+    --color-sidebar-muted: #93a9c7;
+
+    /* Application surface */
+    --color-app-background: #f1f5f9;
+    --color-app-surface: #ffffff;
+    --color-app-border: #e2e8f0;
+    --color-app-text: #0f172a;
+    --color-app-muted: #64748b;
+
+    /* Semantic colors */
+    --color-status-success: #15803d;
+    --color-status-warning: #b45309;
+    --color-status-danger: #b91c1c;
+    --color-status-info: #1d4ed8;
+
+    /* Application layout */
+    --spacing-sidebar: 17rem;
+    --spacing-navbar: 4rem;
 }
 
 @layer base {

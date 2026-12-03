@@ -74,7 +74,10 @@
         </x-ui.card>
 
         {{-- Ketersediaan stok --}}
-        <x-ui.card title="Ketersediaan per gudang">
+        @if (auth()->user()->isUser())
+    <x-ui.button :href="route('loans.create')">Ajukan peminjaman</x-ui.button>
+@endif
+<x-ui.card title="Ketersediaan per gudang">
 
             @if ($stocks->isEmpty())
 
@@ -135,12 +138,7 @@
 
         </x-ui.card>
 
-        <x-ui.alert tone="info">
-
-            Pengajuan peminjaman akan tersedia pada
-            tahap transaksi.
-
-        </x-ui.alert>
+        
 
     </div>
 

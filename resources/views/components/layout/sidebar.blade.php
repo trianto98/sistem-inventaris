@@ -104,6 +104,7 @@
                 <span>Dashboard</span>
             </x-layout.sidebar-link>
         <x-layout.catalog-navigation />
+        <x-layout.transaction-navigation />
 
             <x-layout.sidebar-link
                 :href="route('notifications.index')"

@@ -177,3 +177,7 @@ See warehouse-item-management.md. Verification pending until local tests pass.
 ## Stock and catalog
 
 See stock-catalog.md. Local verification required.
+
+## Stage 7 integration
+
+Stock threshold notifications and catalog transaction navigation are introduced in the transactions batch. See docs/transactions.md. Automated verification and manual browser testing must be recorded after local execution.

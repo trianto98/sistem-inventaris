@@ -325,3 +325,23 @@ during Stage 6.8.
 
 Interactive behavior requires browser testing.
 
+## 17. Notification Center
+
+Implemented during Stage 6.8.
+
+The shared navbar contains a notification bell,
+unread counter, and recent notification dropdown.
+
+The notification center uses the shared application
+layout and reusable notification item component.
+
+The sidebar provides a personal notification link
+for all active user roles.
+
+Unread notifications use a light blue background
+and a visual unread indicator.
+
+Read and unread states include text labels.
+
+The dropdown uses native HTML elements and
+Vanilla JavaScript enhancement.

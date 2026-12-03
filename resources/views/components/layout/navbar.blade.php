@@ -57,14 +57,14 @@
     </div>
 
     {{-- Right navbar --}}
-    <div class="flex min-w-0 items-center
+    <div class="flex shrink-0 items-center
                 gap-2 sm:gap-3">
 
-        {{-- Notification Center will be added
-             during Stage 6.8. --}}
+        <x-layout.notification-bell />
 
         <x-layout.profile-dropdown />
 
     </div>
+
 
 </header>

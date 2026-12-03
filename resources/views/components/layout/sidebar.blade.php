@@ -101,6 +101,28 @@
                 <span>Dashboard</span>
             </x-layout.sidebar-link>
 
+            <x-layout.sidebar-link
+                :href="route('notifications.index')"
+                :active="request()->routeIs('notifications.*')"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    class="size-5 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+
+                <span>Notifikasi</span>
+            </x-layout.sidebar-link>
+
+
         </div>
 
         {{-- Administration menu --}}

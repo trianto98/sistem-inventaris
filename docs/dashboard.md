@@ -295,3 +295,4 @@ refreshed on each page request.
 Displayed availability does not reserve stock.
 Stock availability must be validated again
 during the future loan approval process.
+

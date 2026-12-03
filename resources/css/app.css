@@ -164,3 +164,42 @@ body.sidebar-scroll-locked {
         transform: translateY(0);
     }
 }
+
+/* =========================================
+   Notification dropdown
+   ========================================= */
+
+#notification-toggle {
+    list-style: none;
+}
+
+#notification-toggle::-webkit-details-marker {
+    display: none;
+}
+
+#notification-toggle::marker {
+    content: '';
+}
+
+#notification-dropdown[open] > #notification-toggle {
+    background-color: var(--color-slate-100);
+    color: var(--color-brand-blue);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #notification-dropdown[open] > #notification-panel {
+        animation: notification-dropdown-enter 150ms ease-out;
+    }
+}
+
+@keyframes notification-dropdown-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

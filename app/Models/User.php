@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -69,5 +70,26 @@ class User extends Authenticatable
     public function isActive(): bool
     {
         return $this->status === 'active';
+    }
+
+    public function loans(): HasMany
+    {
+        return $this->hasMany(Loan::class);
+    }
+
+    public function approvedLoans(): HasMany
+    {
+        return $this->hasMany(
+            Loan::class,
+            'approved_by'
+        );
+    }
+
+    public function rejectedLoans(): HasMany
+    {
+        return $this->hasMany(
+            Loan::class,
+            'rejected_by'
+        );
     }
 }

@@ -311,13 +311,34 @@ class SuperadminDashboardTest extends DatabaseTestCase
     {
         $user = $this->createUser('user');
 
-        $this->actingAs($user)
-            ->get(route('dashboard'))
-            ->assertOk()
-            ->assertViewHas('dashboard', null)
+        $response = $this->actingAs($user)
+            ->get(route('dashboard'));
+
+        $response->assertOk()
+            ->assertViewIs('dashboard.index')
+            ->assertSee('id="user-dashboard"', false)
             ->assertDontSee('id="superadmin-dashboard"', false)
             ->assertDontSee('Aktivitas terbaru')
             ->assertDontSee('Kuantitas tersedia per gudang');
+
+        $dashboard = $response->viewData('dashboard');
+
+        $this->assertIsArray($dashboard);
+
+        $this->assertArrayNotHasKey(
+            'recentActivities',
+            $dashboard
+        );
+
+        $this->assertArrayNotHasKey(
+            'userStatuses',
+            $dashboard
+        );
+
+        $this->assertArrayNotHasKey(
+            'active_users',
+            $dashboard['statistics']
+        );
     }
 
     public function test_admin_does_not_receive_superadmin_statistics(): void

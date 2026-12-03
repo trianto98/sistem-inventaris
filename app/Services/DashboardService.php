@@ -54,6 +54,102 @@ class DashboardService
         ];
     }
 
+    public function forUser(User $user): array
+    {
+        abort_unless(
+            $user->isActive() && $user->isUser(),
+            403
+        );
+
+        // Only loans belonging to the authenticated user.
+        $loans = Loan::query()
+            ->where('user_id', $user->id);
+
+        // Only returns belonging to the authenticated user
+        // and their own loans.
+        $returns = ItemReturn::query()
+            ->where('user_id', $user->id)
+            ->whereHas(
+                'loan',
+                fn (Builder $query) => $query->where('user_id', $user->id)
+            );
+
+        $availableItems = $this->availableItemQuery();
+
+        $today = today()->toDateString();
+
+        $dueSoonDate = today()
+            ->addDays(3)
+            ->toDateString();
+
+        return [
+            'statistics' => [
+                'available_items' => (clone $availableItems)
+                    ->count(),
+
+                'active_loans' => (clone $loans)
+                    ->outstanding()
+                    ->count(),
+
+                'pending_loans' => (clone $loans)
+                    ->pending()
+                    ->count(),
+
+                'completed_loans' => (clone $loans)
+                    ->where('status', 'returned')
+                    ->count(),
+            ],
+
+            'attention' => [
+                'overdue_loans' => (clone $loans)
+                    ->overdue()
+                    ->count(),
+
+                'due_soon_loans' => (clone $loans)
+                    ->outstanding()
+                    ->whereBetween('due_date', [
+                        $today,
+                        $dueSoonDate,
+                    ])
+                    ->count(),
+
+                'pending_returns' => (clone $returns)
+                    ->pending()
+                    ->count(),
+            ],
+
+            'activeLoans' => (clone $loans)
+                ->outstanding()
+                ->orderBy('due_date')
+                ->orderBy('id')
+                ->limit(5)
+                ->get([
+                    'id',
+                    'loan_number',
+                    'loan_date',
+                    'due_date',
+                    'purpose',
+                    'status',
+                ]),
+
+            'availableItems' => $this
+                ->getAvailableItems(),
+
+            'recentLoans' => (clone $loans)
+                ->orderByDesc('created_at')
+                ->orderByDesc('id')
+                ->limit(5)
+                ->get([
+                    'id',
+                    'loan_number',
+                    'loan_date',
+                    'due_date',
+                    'purpose',
+                    'status',
+                ]),
+        ];
+    }
+
     protected function activeStockQuery(): Builder
     {
         return Stock::query()
@@ -249,6 +345,51 @@ class DashboardService
             ->orderBy('quantity_available')
             ->orderBy('id')
             ->limit(10)
+            ->get();
+    }
+
+    protected function availableItemQuery(): Builder
+    {
+        return Item::query()
+            ->active()
+            ->whereIn(
+                'id',
+                $this->activeStockQuery()
+                    ->where('quantity_available', '>', 0)
+                    ->select('item_id')
+            );
+    }
+
+    protected function getAvailableItems()
+    {
+        return $this->availableItemQuery()
+            ->select([
+                'id',
+                'category_id',
+                'code',
+                'name',
+                'unit',
+            ])
+            ->with('category:id,name')
+            ->withSum([
+                'stocks as available_quantity' => function (Builder $query) {
+                    $query->where(
+                        'quantity_available',
+                        '>',
+                        0
+                    )
+                        ->whereHas(
+                            'warehouse',
+                            fn (Builder $warehouse) => $warehouse->where(
+                                'is_active',
+                                true
+                            )
+                        );
+                },
+            ], 'quantity_available')
+            ->orderBy('code')
+            ->orderBy('id')
+            ->limit(6)
             ->get();
     }
 }

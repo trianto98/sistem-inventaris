@@ -29,6 +29,7 @@
             {{ match (true) {
                 $user->isSuperadmin() => 'Dashboard Superadmin',
                 $user->isAdmin() => 'Dashboard Admin',
+                $user->isUser() => 'Dashboard User',
                 default => 'Dashboard',
             } }}
         </h1>
@@ -126,7 +127,6 @@
 
     </section>
 
-
     @if ($user->isSuperadmin() && $dashboard !== null)
 
         @include('dashboard.superadmin')
@@ -135,7 +135,12 @@
 
         @include('dashboard.admin')
 
+    @elseif ($user->isUser() && $dashboard !== null)
+
+        @include('dashboard.user')
+
     @else
+
 
         <div class="mt-6 flex items-start gap-3
                     rounded-xl border border-blue-200

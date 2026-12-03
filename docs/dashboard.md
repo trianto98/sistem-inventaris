@@ -198,3 +198,100 @@ Stock alerts are limited to ten records.
 Full stock management, loan management,
 and return management will be implemented
 in subsequent stages.
+
+
+## 11. User Dashboard
+
+Implemented during Stage 6.7.
+
+The User Dashboard focuses on personal inventory
+borrowing and return information.
+
+### Personal Statistics
+
+- Available item types.
+- Outstanding personal loans.
+- Pending personal loans.
+- Completed personal loans.
+
+### Attention Indicators
+
+- Overdue personal loans.
+- Loans due today through the next three days.
+- Pending personal returns.
+
+Overdue loans are excluded from the due-soon count.
+
+### Available Inventory
+
+Only items with positive available quantities
+are included.
+
+Items, categories, and warehouses must be active.
+
+Quantities are aggregated per item across active
+warehouses.
+
+An item stored in multiple warehouses is counted
+as one available item type.
+
+The dashboard displays up to six available items.
+
+### Personal Transactions
+
+The dashboard displays:
+
+- Up to five outstanding personal loans,
+  ordered by due date and ID.
+- Up to five recent personal loan records,
+  ordered by creation time and ID.
+
+### Data Isolation
+
+Personal loan queries are scoped to the
+authenticated user's ID.
+
+Personal return queries verify both return ownership
+and associated loan ownership.
+
+The User Dashboard does not receive global user
+statistics, administrative approval queues,
+stock alerts, or global audit logs.
+
+### Architecture
+
+Service method:
+
+DashboardService::forUser()
+
+View:
+
+resources/views/dashboard/user.blade.php
+
+The existing dashboard route, application layout,
+and middleware remain unchanged.
+
+### Testing
+
+Run:
+
+    php artisan test --filter=UserDashboardTest
+
+Automated tests verify inventory aggregation,
+status calculations, date boundaries, authorization,
+and isolation between users.
+
+All fixtures use the isolated testing database.
+
+### Current Limitations
+
+The full inventory catalog and transaction
+submission interfaces will be implemented
+in subsequent stages.
+
+Dashboard statistics are read-only and are
+refreshed on each page request.
+
+Displayed availability does not reserve stock.
+Stock availability must be validated again
+during the future loan approval process.

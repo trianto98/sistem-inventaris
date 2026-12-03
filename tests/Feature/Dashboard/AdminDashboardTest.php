@@ -284,11 +284,28 @@ class AdminDashboardTest extends DatabaseTestCase
             ->get(route('dashboard'));
 
         $response->assertOk()
+            ->assertSee('id="user-dashboard"', false)
             ->assertDontSee('id="admin-dashboard"', false)
-            ->assertDontSee('Barang membutuhkan perhatian');
+            ->assertDontSee('Barang membutuhkan perhatian')
+            ->assertDontSee('Antrian persetujuan');
 
-        $this->assertNull(
-            $response->viewData('dashboard')
+        $dashboard = $response->viewData('dashboard');
+
+        $this->assertIsArray($dashboard);
+
+        $this->assertArrayNotHasKey(
+            'stockAlerts',
+            $dashboard
+        );
+
+        $this->assertArrayNotHasKey(
+            'warehouseStocks',
+            $dashboard
+        );
+
+        $this->assertArrayNotHasKey(
+            'pending_accounts',
+            $dashboard['attention']
         );
     }
 

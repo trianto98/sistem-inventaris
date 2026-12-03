@@ -19,6 +19,8 @@ class DashboardController extends Controller
 
             $user->isAdmin() => $dashboardService->forAdmin($user),
 
+            $user->isUser() => $dashboardService->forUser($user),
+
             default => null,
         };
 

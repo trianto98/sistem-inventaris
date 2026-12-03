@@ -345,3 +345,22 @@ Read and unread states include text labels.
 
 The dropdown uses native HTML elements and
 Vanilla JavaScript enhancement.
+
+## 18. User Profile
+
+Implemented during Stage 6.9.
+
+The profile page uses the shared application layout,
+reusable card components, and account status component.
+
+Personal information and password changes
+use separate forms and validation error bags.
+
+Profile navigation is available from
+the sidebar and profile dropdown.
+
+Password visibility uses the existing
+Vanilla JavaScript password toggle module.
+
+The password requirement text is loaded
+from the password policy configuration.

@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Dashboard;
 
-use Illuminate\Support\Facades\Route;
 use Tests\Feature\Database\DatabaseTestCase;
 
 class ProfileDropdownTest extends DatabaseTestCase
@@ -92,22 +91,16 @@ class ProfileDropdownTest extends DatabaseTestCase
             ->assertDontSee('Persetujuan Akun');
     }
 
-    public function test_profile_navigation_is_safe_when_route_is_unavailable(): void
+    public function test_profile_navigation_links_to_profile_page(): void
     {
         $user = $this->createUser();
 
-        $response = $this->actingAs($user)
-            ->get(route('dashboard'));
-
-        $response->assertOk()
-            ->assertSee('Profil saya');
-
-        if (Route::has('profile.show')) {
-            $response->assertSee(route('profile.show'));
-        } else {
-            $response->assertSee('aria-disabled="true"', false)
-                ->assertSee('Segera');
-        }
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Profil saya')
+            ->assertSee(route('profile.show'))
+            ->assertDontSee('Segera');
     }
 
     public function test_profile_contains_secure_logout_form(): void

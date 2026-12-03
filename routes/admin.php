@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AccountApprovalController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware([
+    'no-cache',
     'auth',
     'active',
     'role:admin,superadmin',

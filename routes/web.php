@@ -11,7 +11,11 @@ Route::get('/', function () {
     return redirect()->route('login');
 })->name('home');
 
-Route::middleware(['auth', 'active'])->group(function () {
+Route::middleware([
+    'no-cache',
+    'auth',
+    'active',
+])->group(function () {
     Route::get(
         '/dashboard',
         [DashboardController::class, 'index']

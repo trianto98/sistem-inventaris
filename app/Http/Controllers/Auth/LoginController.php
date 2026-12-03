@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Throwable;
 
 class LoginController extends Controller
 {
@@ -83,16 +84,40 @@ class LoginController extends Controller
         return redirect()->route('dashboard');
     }
 
-    public function destroy(
-        Request $request
-    ): RedirectResponse {
+    public function destroy(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+
         Auth::logout();
 
         $request->session()->invalidate();
 
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        if ($user) {
+            try {
+                ActivityLog::create([
+                    'actor_id' => $user->id,
+                    'module' => 'authentication',
+                    'action' => 'logout',
+                    'description' => 'Pengguna keluar dari sistem.',
+
+                    'subject_type' => $user->getMorphClass(),
+                    'subject_id' => $user->id,
+
+                    'ip_address' => $request->ip(),
+                    'user_agent' => $request->userAgent(),
+
+                    'occurred_at' => now(),
+                ]);
+            } catch (Throwable $exception) {
+                report($exception);
+            }
+        }
+
+        return redirect()
+            ->route('login')
+            ->with('success', 'Kamu telah berhasil keluar dari sistem.');
     }
 
     private function throttleKey(

@@ -123,10 +123,15 @@ class AuthenticationRoutesTest extends DatabaseTestCase
             ->assertStatus(405);
     }
 
-    public function test_login_processing_is_not_implemented(): void
+    public function test_login_requires_credentials(): void
     {
-        $this->post(route('login.store'), [])
-            ->assertStatus(501);
+        $this->from(route('login'))
+            ->post(route('login.store'), [])
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors([
+                'email',
+                'password',
+            ]);
 
         $this->assertGuest();
     }

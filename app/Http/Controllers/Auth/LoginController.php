@@ -3,28 +3,89 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\LoginRequest;
+use App\Models\ActivityLog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Validation\ValidationException;
 
 class LoginController extends Controller
 {
+    private const MAX_ATTEMPTS = 5;
+
+    private const DECAY_SECONDS = 60;
+
     public function create(): Response
     {
         return response('Halaman Login');
     }
 
-    public function store(Request $request): Response
-    {
-        return response(
-            'Proses login belum diimplementasikan.',
-            501
-        );
+    public function store(
+        LoginRequest $request
+    ): RedirectResponse {
+        $credentials = $request->validated();
+
+        $key = $this->throttleKey($request);
+
+        if (
+            RateLimiter::tooManyAttempts(
+                $key,
+                self::MAX_ATTEMPTS
+            )
+        ) {
+            $seconds = RateLimiter::availableIn($key);
+
+            throw ValidationException::withMessages([
+                'email' => 'Terlalu banyak percobaan login. '
+                    ."Silakan coba lagi dalam {$seconds} detik.",
+            ]);
+        }
+
+        if (! Auth::attempt($credentials)) {
+            RateLimiter::hit(
+                $key,
+                self::DECAY_SECONDS
+            );
+
+            $this->logFailedLogin($request);
+
+            throw ValidationException::withMessages([
+                'email' => 'Email atau password tidak sesuai.',
+            ]);
+        }
+
+        RateLimiter::clear($key);
+
+        $request->session()->regenerate();
+
+        $user = $request->user();
+
+        $log = $user->activityLogs()->make([
+            'module' => 'authentication',
+            'action' => 'login_success',
+            'description' => 'Pengguna berhasil login.',
+            'ip_address' => $request->ip(),
+            'user_agent' => $request->userAgent(),
+            'occurred_at' => now(),
+        ]);
+
+        $log->subject()->associate($user);
+
+        $log->save();
+
+        if (! $user->isActive()) {
+            return redirect()->route('account.status');
+        }
+
+        return redirect()->route('dashboard');
     }
 
-    public function destroy(Request $request): RedirectResponse
-    {
+    public function destroy(
+        Request $request
+    ): RedirectResponse {
         Auth::logout();
 
         $request->session()->invalidate();
@@ -32,5 +93,27 @@ class LoginController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login');
+    }
+
+    private function throttleKey(
+        LoginRequest $request
+    ): string {
+        return 'login:'.hash(
+            'sha256',
+            $request->input('email').'|'.$request->ip()
+        );
+    }
+
+    private function logFailedLogin(
+        LoginRequest $request
+    ): void {
+        ActivityLog::create([
+            'module' => 'authentication',
+            'action' => 'login_failed',
+            'description' => 'Percobaan login gagal.',
+            'ip_address' => $request->ip(),
+            'user_agent' => $request->userAgent(),
+            'occurred_at' => now(),
+        ]);
     }
 }

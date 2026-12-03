@@ -3,12 +3,13 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
-use Illuminate\Support\MessageBag;
-use Illuminate\Support\ViewErrorBag;
+use Tests\Concerns\InteractsWithValidationErrors;
 use Tests\Feature\Database\DatabaseTestCase;
 
 class RegistrationPageTest extends DatabaseTestCase
 {
+    use InteractsWithValidationErrors;
+
     private const PASSWORD = 'Testing-Password-2026!';
 
     public function test_registration_page_renders_correct_view(): void
@@ -107,19 +108,16 @@ class RegistrationPageTest extends DatabaseTestCase
 
     public function test_registration_page_displays_validation_errors(): void
     {
-        // Workaround khusus simulasi session pada test.
-        config(['session.serialization' => 'php']);
-
-        $errors = new ViewErrorBag;
-
-        $errors->put('default', new MessageBag([
-            'name' => ['Nama lengkap wajib diisi.'],
-            'email' => ['Email sudah terdaftar.'],
-            'password' => ['Konfirmasi password tidak sesuai.'],
-        ]));
-
-        $this->withSession([
-            'errors' => $errors,
+        $this->withValidationErrors([
+            'name' => [
+                'Nama lengkap wajib diisi.',
+            ],
+            'email' => [
+                'Email sudah terdaftar.',
+            ],
+            'password' => [
+                'Konfirmasi password tidak sesuai.',
+            ],
         ])
             ->get(route('register'))
             ->assertOk()

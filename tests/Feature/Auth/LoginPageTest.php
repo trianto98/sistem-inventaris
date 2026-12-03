@@ -2,12 +2,13 @@
 
 namespace Tests\Feature\Auth;
 
-use Illuminate\Support\MessageBag;
-use Illuminate\Support\ViewErrorBag;
+use Tests\Concerns\InteractsWithValidationErrors;
 use Tests\Feature\Database\DatabaseTestCase;
 
 class LoginPageTest extends DatabaseTestCase
 {
+    use InteractsWithValidationErrors;
+
     private const PASSWORD = 'Testing-Password-2026!';
 
     public function test_login_page_renders_correct_view(): void
@@ -76,20 +77,13 @@ class LoginPageTest extends DatabaseTestCase
 
     public function test_login_page_displays_validation_errors(): void
     {
-        config(['session.serialization' => 'php']);
-        $errors = new ViewErrorBag;
-
-        $errors->put('default', new MessageBag([
+        $this->withValidationErrors([
             'email' => [
                 'Email wajib diisi.',
             ],
             'password' => [
                 'Password wajib diisi.',
             ],
-        ]));
-
-        $this->withSession([
-            'errors' => $errors,
         ])
             ->get(route('login'))
             ->assertOk()
@@ -99,27 +93,20 @@ class LoginPageTest extends DatabaseTestCase
 
     public function test_email_is_preserved_after_failed_login(): void
     {
-        config(['session.serialization' => 'php']);
-        $email = 'unknown@example.test';
-
-        $errors = new ViewErrorBag;
-
-        $errors->put('default', new MessageBag([
-            'email' => [
-                'Email atau password tidak sesuai.',
+        $this->withValidationErrors(
+            messages: [
+                'email' => [
+                    'Email atau password tidak sesuai.',
+                ],
             ],
-        ]));
-
-        $this->withSession([
-            'errors' => $errors,
-            '_old_input' => [
-                'email' => $email,
+            oldInput: [
+                'email' => 'unknown@example.test',
             ],
-        ])
+        )
             ->get(route('login'))
             ->assertOk()
             ->assertSee(
-                'value="'.$email.'"',
+                'value="unknown@example.test"',
                 false
             )
             ->assertSee(

@@ -9,6 +9,7 @@ use App\Models\Stock;
 use App\Models\StockMovement;
 use App\Models\Warehouse;
 use App\Services\MasterData\MasterDataAccess;
+use Illuminate\Support\Facades\Route;
 use Tests\Feature\Database\DatabaseTestCase;
 
 class MasterDataAccessTest extends DatabaseTestCase
@@ -181,7 +182,6 @@ class MasterDataAccessTest extends DatabaseTestCase
         );
     }
 
-    
     public function test_all_master_data_modules_have_valid_navigation_links(): void
     {
         $admin = $this->createUser('admin');
@@ -206,7 +206,7 @@ class MasterDataAccessTest extends DatabaseTestCase
 
         foreach ($routes as $routeName) {
             $this->assertTrue(
-                \Illuminate\Support\Facades\Route::has($routeName)
+                Route::has($routeName)
             );
 
             $response->assertSee(
@@ -218,7 +218,6 @@ class MasterDataAccessTest extends DatabaseTestCase
                 ->assertOk();
         }
     }
-
 
     public function test_opening_master_data_does_not_modify_inventory(): void
     {

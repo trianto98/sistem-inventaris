@@ -40,6 +40,6 @@ class CatalogController extends Controller
         $disk = Storage::disk('local');
         abort_unless($disk->exists($item->image), 404);
 
-        return $disk->response($item->image,null,['X-Content-Type-Options' => 'nosniff', 'Cache-Control' => 'private, no-store']);
+        return $disk->response($item->image, null, ['X-Content-Type-Options' => 'nosniff', 'Cache-Control' => 'private, no-store']);
     }
 }

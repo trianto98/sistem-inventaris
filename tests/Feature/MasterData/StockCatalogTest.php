@@ -116,7 +116,7 @@ class StockCatalogTest extends DatabaseTestCase
         $stock = $this->findStock();
         $before = StockMovement::count();
         $this->get(route('catalog.show', $stock->item))->assertOk()->assertSee('Gudang Utama');
-        $this->assertSame($before,StockMovement::count());
-        $this->assertSame(10,$stock->fresh()->quantity_available);
+        $this->assertSame($before, StockMovement::count());
+        $this->assertSame(10, $stock->fresh()->quantity_available);
     }
 }

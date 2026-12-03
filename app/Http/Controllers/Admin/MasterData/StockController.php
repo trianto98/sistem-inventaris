@@ -69,8 +69,8 @@ class StockController extends Controller
         $data = $request->validate(['type' => 'nullable|in:opening,stock_in,stock_out,adjustment,loan,return', 'stock_id' => 'nullable|integer|exists:stocks,id']);
         $type = $data['type'] ?? '';
         $stockId = $data['stock_id'] ?? '';
-        $movements = StockMovement::with(['stock.item', 'stock.warehouse', 'actor'])->when($type !== '', fn ($q) => $q->where('type', $type))->when($stockId !== '', fn ($q) => $q->where('stock_id',$stockId))->orderByDesc('occurred_at')->orderByDesc('id')->paginate(20)->withQueryString();
+        $movements = StockMovement::with(['stock.item', 'stock.warehouse', 'actor'])->when($type !== '', fn ($q) => $q->where('type', $type))->when($stockId !== '', fn ($q) => $q->where('stock_id', $stockId))->orderByDesc('occurred_at')->orderByDesc('id')->paginate(20)->withQueryString();
 
-        return view('admin.master-data.stocks.history',compact('movements','type','stockId'));
+        return view('admin.master-data.stocks.history', compact('movements', 'type', 'stockId'));
     }
 }

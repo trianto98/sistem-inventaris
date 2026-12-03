@@ -105,7 +105,7 @@ class StockService
             $stock->quantity_available = $available + $delta;
             $stock->save();
             $this->movement($actor, $stock, $type, $total, $available, $notes);
-            $this->log($actor,$stock,'stock_'.$type,$old,$ip,$agent);
+            $this->log($actor, $stock, 'stock_'.$type, $old, $ip, $agent);
 
             return $stock;
         }, 3);

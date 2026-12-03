@@ -83,7 +83,8 @@ class RegistrationTest extends DatabaseTestCase
 
         $this->get(route('account.status'))
             ->assertOk()
-            ->assertSee('pending');
+            ->assertViewIs('auth.account-status')
+            ->assertSee('Menunggu Persetujuan');
     }
 
     public function test_registration_normalizes_email(): void

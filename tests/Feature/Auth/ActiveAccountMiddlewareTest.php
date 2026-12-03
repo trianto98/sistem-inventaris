@@ -79,7 +79,8 @@ class ActiveAccountMiddlewareTest extends DatabaseTestCase
         $this->actingAs($user)
             ->get(route('account.status'))
             ->assertOk()
-            ->assertSee('pending');
+            ->assertViewIs('auth.account-status')
+            ->assertSee('Menunggu Persetujuan');
     }
 
     public function test_inactive_account_can_logout(): void
@@ -101,7 +102,6 @@ class ActiveAccountMiddlewareTest extends DatabaseTestCase
             ->get(route('dashboard'))
             ->assertRedirect(route('account.status'));
     }
-
 
     public function test_deactivated_account_loses_dashboard_access(): void
     {
@@ -145,7 +145,6 @@ class ActiveAccountMiddlewareTest extends DatabaseTestCase
             $this->app['auth']->user()->status
         );
     }
-
 
     public function test_approved_account_can_access_dashboard(): void
     {

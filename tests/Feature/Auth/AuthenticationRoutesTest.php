@@ -88,15 +88,13 @@ class AuthenticationRoutesTest extends DatabaseTestCase
 
     public function test_inactive_user_can_access_account_status(): void
     {
-        $user = $this->createUser(
-            'user',
-            'inactive'
-        );
+        $user = $this->createUser('user', 'inactive');
 
         $this->actingAs($user)
             ->get(route('account.status'))
             ->assertOk()
-            ->assertSee('inactive');
+            ->assertViewIs('auth.account-status')
+            ->assertSee('Akun Dinonaktifkan');
     }
 
     public function test_active_user_is_redirected_from_account_status(): void

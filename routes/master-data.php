@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\MasterData\CategoryController;
 use App\Http\Controllers\Admin\MasterData\MasterDataController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,4 +17,9 @@ Route::middleware([
             MasterDataController::class,
             'index',
         ])->name('index');
+
+        Route::resource(
+            'categories',
+            CategoryController::class
+        );
     });

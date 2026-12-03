@@ -111,7 +111,7 @@ corresponding routes are registered.
 ## 9. Implementation Status
 
 - Stage 7.1: Master Data Architecture
-- Stage 7.2: Category CRUD — Planned
+- Stage 7.2: Category CRUD — Implemented
 - Stage 7.3: Warehouse CRUD — Planned
 - Stage 7.4: Item CRUD — Planned
 - Stage 7.5: Item Image Management — Planned
@@ -155,4 +155,17 @@ services will be implemented in later stages.
 
 No additional migrations or dependencies
 are required for Stage 7.1.
+
+## 13. Category Management
+
+Stage 7.2 implements category CRUD using the
+existing database schema and shared UI components.
+
+Category mutations use transactional services
+and activity logging.
+
+Deactivation and deletion are restricted by
+inventory dependencies and unfinished loans.
+
+See category-management.md for implementation details.
 

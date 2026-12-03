@@ -1,5 +1,13 @@
 @php
     $actor = auth()->user();
+
+    $modules = [
+        [
+            'label' => 'Kategori',
+            'route' => 'admin.master-data.categories.index',
+            'pattern' => 'admin.master-data.categories.*',
+        ],
+    ];
 @endphp
 
 @if ($actor && $actor->isActive()
@@ -7,8 +15,9 @@
 
     <x-layout.sidebar-link
         :href="route('admin.master-data.index')"
-        :active="request()->routeIs('admin.master-data.*')"
+        :active="request()->routeIs('admin.master-data.index')"
     >
+
         <svg
             viewBox="0 0 24 24"
             class="size-5 shrink-0"
@@ -27,5 +36,40 @@
         <span>Master Data</span>
 
     </x-layout.sidebar-link>
+
+    <div class="space-y-1 pl-4">
+
+        @foreach ($modules as $module)
+
+            @if (\Illuminate\Support\Facades\Route::has($module['route']))
+
+                <x-layout.sidebar-link
+                    :href="route($module['route'])"
+                    :active="request()->routeIs($module['pattern'])"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        class="size-4 shrink-0"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M20 12 12 20 4 12V4h8z"/>
+                        <circle cx="8.5" cy="8.5" r="1"/>
+                    </svg>
+
+                    <span>{{ $module['label'] }}</span>
+
+                </x-layout.sidebar-link>
+
+            @endif
+
+        @endforeach
+
+    </div>
 
 @endif

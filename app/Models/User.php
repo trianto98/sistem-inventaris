@@ -137,4 +137,12 @@ class User extends Authenticatable
             'actor_id'
         );
     }
+
+    public function activityLogs(): HasMany
+    {
+        return $this->hasMany(
+            ActivityLog::class,
+            'actor_id'
+        );
+    }
 }

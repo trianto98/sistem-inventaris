@@ -7,10 +7,10 @@ use App\Http\Requests\Auth\LoginRequest;
 use App\Models\ActivityLog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class LoginController extends Controller
 {
@@ -18,9 +18,9 @@ class LoginController extends Controller
 
     private const DECAY_SECONDS = 60;
 
-    public function create(): Response
+    public function create(): View
     {
-        return response('Halaman Login');
+        return view('auth.login');
     }
 
     public function store(

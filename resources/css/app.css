@@ -6,11 +6,36 @@
 @source '../**/*.js';
 
 @theme {
+    /* Fonts */
     --font-sans: Arial, Helvetica, sans-serif;
 
+    /* Colors */
     --color-brand-navy: #102547;
     --color-brand-blue: #2563eb;
     --color-brand-blue-dark: #1d4ed8;
+
+    /* Sidebar */
+    --color-sidebar: #102547;
+    --color-sidebar-hover: #1e3a5f;
+    --color-sidebar-text: #dbeafe;
+    --color-sidebar-muted: #93a9c7;
+
+    /* Application surface */
+    --color-app-background: #f1f5f9;
+    --color-app-surface: #ffffff;
+    --color-app-border: #e2e8f0;
+    --color-app-text: #0f172a;
+    --color-app-muted: #64748b;
+
+    /* Semantic colors */
+    --color-status-success: #15803d;
+    --color-status-warning: #b45309;
+    --color-status-danger: #b91c1c;
+    --color-status-info: #1d4ed8;
+
+    /* Application layout */
+    --spacing-sidebar: 17rem;
+    --spacing-navbar: 4rem;
 }
 
 @layer base {
@@ -28,5 +53,153 @@
 
     button:disabled {
         cursor: not-allowed;
+    }
+}
+
+
+/* =========================================
+   Responsive application sidebar
+   ========================================= */
+
+body.sidebar-scroll-locked {
+    overflow: hidden;
+}
+
+@media (width < 64rem) {
+    #app-shell[data-sidebar-ready="true"] #app-sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        z-index: 50;
+
+        width: min(var(--spacing-sidebar, 17rem), 90vw);
+        height: 100dvh;
+
+        transform: translateX(-100%);
+        visibility: hidden;
+
+        transition:
+            transform 250ms ease-in-out,
+            visibility 250ms;
+    }
+
+    #app-shell[data-sidebar-ready="true"][data-sidebar-open="true"]
+    #app-sidebar {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    #app-shell[data-sidebar-ready="true"] #sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+
+        background-color: rgb(15 23 42 / 55%);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity 250ms ease-in-out,
+            visibility 250ms;
+    }
+
+    #app-shell[data-sidebar-ready="true"][data-sidebar-open="true"]
+    #sidebar-backdrop {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    #app-shell[data-sidebar-ready="true"] #sidebar-toggle,
+    #app-shell[data-sidebar-ready="true"] #sidebar-close {
+        display: inline-flex;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #app-shell #app-sidebar,
+    #app-shell #sidebar-backdrop {
+        transition: none;
+    }
+}
+
+
+/* =========================================
+   Profile dropdown
+   ========================================= */
+
+#profile-toggle {
+    list-style: none;
+}
+
+#profile-toggle::-webkit-details-marker {
+    display: none;
+}
+
+#profile-toggle::marker {
+    content: '';
+}
+
+#profile-dropdown[open] > #profile-toggle {
+    background-color: var(--color-slate-100);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #profile-dropdown[open] > #profile-panel {
+        animation: profile-dropdown-enter 150ms ease-out;
+    }
+}
+
+@keyframes profile-dropdown-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   Notification dropdown
+   ========================================= */
+
+#notification-toggle {
+    list-style: none;
+}
+
+#notification-toggle::-webkit-details-marker {
+    display: none;
+}
+
+#notification-toggle::marker {
+    content: '';
+}
+
+#notification-dropdown[open] > #notification-toggle {
+    background-color: var(--color-slate-100);
+    color: var(--color-brand-blue);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #notification-dropdown[open] > #notification-panel {
+        animation: notification-dropdown-enter 150ms ease-out;
+    }
+}
+
+@keyframes notification-dropdown-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }

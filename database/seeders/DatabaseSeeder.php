@@ -11,5 +11,12 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RoleSeeder::class,
         ]);
+
+        if (app()->environment('local', 'testing')) {
+            $this->call([
+                CategorySeeder::class,
+                WarehouseSeeder::class,
+            ]);
+        }
     }
 }

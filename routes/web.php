@@ -11,7 +11,7 @@ Route::get('/', function () {
     return redirect()->route('login');
 })->name('home');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'active'])->group(function () {
     Route::get(
         '/dashboard',
         [DashboardController::class, 'index']
